@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Office temp/lock files (should never be committed)
+~$*
+*.tmp
+
+# Editors
+.vscode/
+.idea/
