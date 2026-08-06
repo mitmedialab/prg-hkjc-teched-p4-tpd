@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whack-a-Bug</title>
+<style>
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#1F2A63; color:#fff;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  header { display:flex; gap:22px; margin:14px 0 8px; font-size:17px; }
+  header b { color:#FFD10F; }
+  #grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; width:min(420px, 92vw); }
+  .hole { aspect-ratio:1; background:#141b45; border-radius:50%; display:flex; align-items:center;
+          justify-content:center; font-size:min(13vw,58px); cursor:pointer; user-select:none;
+          box-shadow:inset 0 6px 14px rgba(0,0,0,.6); }
+  .hole.up { background:#232f6e; }
+  #combo { height:22px; font-size:14px; color:#FFD10F; margin-top:8px; }
+  #overlay { position:fixed; inset:0; background:rgba(31,42,99,.93); display:flex; flex-direction:column;
+             align-items:center; justify-content:center; text-align:center; padding:20px; }
+  #overlay h1{ font-size:34px; margin:0 0 8px;} #overlay .big{font-size:64px;}
+  #overlay p{ max-width:420px; font-size:15px; }
+  #overlay button { font-size:18px; font-weight:bold; padding:12px 26px; border:none; border-radius:10px;
+                    background:#FFD10F; color:#1F2A63; cursor:pointer; margin-top:12px;}
+  a.back { color:#FFD10F; font-size:13px; margin:10px; }
+</style>
+</head>
+<body>
+<header>🐛 <span>Score: <b id="score">0</b></span> <span>Time: <b id="time">30</b>s</span></header>
+<div id="grid"></div>
+<div id="combo"></div>
+<a class="back" href="arcade.html">← back to arcade</a>
+<div id="overlay">
+  <div class="big">🐛</div><h1>Whack-a-Bug</h1>
+  <p>Bugs pop out of the holes — tap them before they hide! You have 30 seconds.
+     Hit two in a row without missing for a combo bonus. (Yes, even vibe-coded software has bugs.)</p>
+  <button onclick="start()">Play</button>
+</div>
+<script>
+"use strict";
+const grid=document.getElementById("grid"), scoreEl=document.getElementById("score"),
+      timeEl=document.getElementById("time"), comboEl=document.getElementById("combo"),
+      overlay=document.getElementById("overlay");
+const holes=[];
+for(let i=0;i<9;i++){ const h=document.createElement("div"); h.className="hole"; h.dataset.i=i;
+  h.addEventListener("pointerdown",()=>hit(i)); grid.appendChild(h); holes.push({el:h, bug:false, timer:null}); }
+let score=0, timeLeft=30, streak=0, running=false, popDelay=900, tickInt, popTimeout;
+function start(){ score=0; timeLeft=30; streak=0; popDelay=900; running=true;
+  scoreEl.textContent=0; timeEl.textContent=30; comboEl.textContent="";
+  holes.forEach(h=>hide(h)); overlay.style.display="none";
+  tickInt=setInterval(tick,1000); pop(); }
+function tick(){ timeLeft--; timeEl.textContent=timeLeft;
+  if(timeLeft<=10) popDelay=550;
+  if(timeLeft<=0) end(); }
+function end(){ running=false; clearInterval(tickInt); clearTimeout(popTimeout);
+  holes.forEach(h=>hide(h));
+  overlay.innerHTML=`<div class="big">🎉</div><h1>Time's up!</h1>
+    <p>You squashed <b style="color:#FFD10F">${score}</b> points worth of bugs.</p>
+    <button onclick="start()">Play again</button><br><a class="back" href="arcade.html">← back to arcade</a>`;
+  overlay.style.display="flex"; }
+function hide(h){ h.bug=false; h.el.textContent=""; h.el.classList.remove("up"); if(h.timer){clearTimeout(h.timer); h.timer=null;} }
+function pop(){ if(!running) return;
+  const free=holes.filter(h=>!h.bug);
+  if(free.length){ const h=free[Math.floor(Math.random()*free.length)];
+    h.bug=true; h.el.textContent="🐛"; h.el.classList.add("up");
+    h.timer=setTimeout(()=>{ if(h.bug){ hide(h); streak=0; comboEl.textContent=""; } }, popDelay+300); }
+  popTimeout=setTimeout(pop, popDelay); }
+function hit(i){ if(!running) return; const h=holes[i];
+  if(h.bug){ hide(h); streak++;
+    const gain = streak>=2 ? 2 : 1; score+=gain; scoreEl.textContent=score;
+    comboEl.textContent = streak>=2 ? `Combo ×${streak}! +${gain}` : "";
+    h.el.textContent="💥"; setTimeout(()=>{ if(!h.bug) h.el.textContent=""; },150); }
+  else { streak=0; comboEl.textContent=""; } }
+</script>
+</body>
+</html>

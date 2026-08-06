@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emoji Memory</title>
+<style>
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#1F2A63; color:#fff;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  header { display:flex; gap:22px; margin:14px 0 10px; font-size:17px; }
+  header b { color:#FFD10F; }
+  #board { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; width:min(420px, 92vw); }
+  .card { aspect-ratio:1; border-radius:10px; background:#FFD10F; display:flex; align-items:center;
+          justify-content:center; font-size:min(11vw,44px); cursor:pointer; user-select:none;
+          box-shadow:0 3px 8px rgba(0,0,0,.35); color:#1F2A63; font-weight:bold;}
+  .card.flipped { background:#fff; }
+  .card.matched { background:#7fc98b; cursor:default; }
+  #msg { height:26px; margin-top:10px; color:#FFD10F; font-size:15px; }
+  button.again { font-size:16px; font-weight:bold; padding:10px 22px; border:none; border-radius:10px;
+                 background:#FFD10F; color:#1F2A63; cursor:pointer; margin-top:8px; display:none;}
+  a.back { color:#FFD10F; font-size:13px; margin:10px; }
+</style>
+</head>
+<body>
+<header>🃏 <span>Moves: <b id="moves">0</b></span> <span>Best: <b id="best">–</b></span></header>
+<div id="board"></div>
+<div id="msg"></div>
+<button class="again" id="again" onclick="setup()">Play again</button>
+<a class="back" href="arcade.html">← back to arcade</a>
+<script>
+"use strict";
+const EMOJIS=["🤖","🎨","📚","🧠","🛰️","🎮","🐱","💡"];
+const board=document.getElementById("board"), movesEl=document.getElementById("moves"),
+      bestEl=document.getElementById("best"), msg=document.getElementById("msg"),
+      againBtn=document.getElementById("again");
+let deck, open=[], moves=0, matched=0, lock=false;
+try{ const b=localStorage.getItem("memory_best"); if(b) bestEl.textContent=b; }catch(e){}
+function setup(){ deck=[...EMOJIS,...EMOJIS].sort(()=>Math.random()-0.5);
+  board.innerHTML=""; open=[]; moves=0; matched=0; lock=false;
+  movesEl.textContent=0; msg.textContent=""; againBtn.style.display="none";
+  deck.forEach((em,i)=>{ const c=document.createElement("div"); c.className="card"; c.dataset.i=i;
+    c.textContent="?"; c.addEventListener("pointerdown",()=>flip(c,em)); board.appendChild(c); }); }
+function flip(c,em){ if(lock||c.classList.contains("flipped")||c.classList.contains("matched")) return;
+  c.classList.add("flipped"); c.textContent=em; open.push({c,em});
+  if(open.length===2){ moves++; movesEl.textContent=moves; lock=true;
+    setTimeout(()=>{ const [a,b]=open;
+      if(a.em===b.em){ a.c.classList.add("matched"); b.c.classList.add("matched"); matched++;
+        if(matched===EMOJIS.length) win(); }
+      else { a.c.classList.remove("flipped"); b.c.classList.remove("flipped"); a.c.textContent="?"; b.c.textContent="?"; }
+      open=[]; lock=false; }, 650); } }
+function win(){ msg.textContent=`All pairs found in ${moves} moves! 🎉`; againBtn.style.display="inline-block";
+  try{ const b=localStorage.getItem("memory_best");
+    if(!b||moves<Number(b)){ localStorage.setItem("memory_best",moves); bestEl.textContent=moves; } }catch(e){} }
+setup();
+</script>
+</body>
+</html>

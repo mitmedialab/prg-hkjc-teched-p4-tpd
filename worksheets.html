@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Ed P4 TPD Workshop – Digital Worksheets</title>
+<style>
+  :root { --navy:#1F2A63; --yellow:#FFD10F; --light:#F4F6FB; --ink:#1F2A63; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--light); }
+  header { background:var(--navy); color:#fff; padding:14px 22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header .logo { font-weight:bold; font-size:20px; letter-spacing:1px; }
+  header .logo span { color:var(--yellow); }
+  header .sub { font-size:13px; opacity:.85; }
+  #whoami { margin-left:auto; display:flex; gap:8px; align-items:center; font-size:13px; flex-wrap:wrap; }
+  #whoami input { padding:6px 8px; border:none; border-radius:4px; font-size:13px; width:150px; }
+  nav { background:#fff; border-bottom:3px solid var(--yellow); padding:8px 16px; display:flex; flex-wrap:wrap; gap:6px; position:sticky; top:0; z-index:5; }
+  nav button { border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:16px; padding:6px 12px; font-size:12.5px; cursor:pointer; }
+  nav button.active { background:var(--navy); color:#fff; }
+  main { max-width:980px; margin:18px auto 60px; padding:0 16px; }
+  .form-card { background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(31,42,99,.12); padding:24px 26px; display:none; }
+  .form-card.active { display:block; }
+  h1 { font-size:22px; margin:0 0 2px; color:var(--navy); }
+  .session-tag { display:inline-block; background:var(--yellow); color:var(--navy); font-weight:bold; font-size:11.5px; padding:3px 10px; border-radius:12px; margin-bottom:10px; }
+  .intro { font-size:13.5px; color:#3a4370; margin:0 0 16px; }
+  h2 { font-size:15.5px; color:var(--navy); border-bottom:2px solid var(--yellow); padding-bottom:4px; margin:22px 0 10px; }
+  label { display:block; font-size:13px; font-weight:bold; margin:12px 0 4px; }
+  label .hint { font-weight:normal; color:#5a6390; }
+  textarea, input[type=text], select { width:100%; padding:8px; border:1px solid #c3c9e0; border-radius:6px; font-size:13.5px; font-family:inherit; background:#fdfdff; }
+  textarea { min-height:52px; resize:vertical; }
+  table { width:100%; border-collapse:collapse; margin:8px 0 6px; font-size:13px; }
+  th { background:var(--navy); color:#fff; padding:7px 8px; text-align:left; font-size:12.5px; }
+  td { border:1px solid #c3c9e0; padding:6px; vertical-align:top; background:#fff; }
+  td .rowlabel { font-size:12.5px; font-weight:bold; }
+  td .rowsub { font-size:11.5px; color:#5a6390; }
+  .check { font-weight:normal; font-size:13px; display:flex; gap:8px; align-items:flex-start; margin:6px 0; }
+  .check input { margin-top:3px; }
+  .radio-group { display:flex; gap:14px; font-size:12.5px; }
+  .btnbar { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; border-top:1px dashed #c3c9e0; padding-top:14px; }
+  .btnbar button { border:none; border-radius:6px; padding:9px 14px; font-size:13px; cursor:pointer; font-weight:bold; }
+  .b-save { background:var(--navy); color:#fff; }
+  .b-json { background:#e8ebf7; color:var(--navy); }
+  .b-print { background:var(--yellow); color:var(--navy); }
+  .b-clear { background:#fff; color:#a33; border:1px solid #d99; }
+  .autosave { font-size:11.5px; color:#5a6390; margin-top:8px; }
+  footer { text-align:center; font-size:11px; color:#5a6390; padding:18px; }
+  @media print {
+    header, nav, .btnbar, .autosave, footer, #whoami { display:none !important; }
+    body { background:#fff; }
+    .form-card { box-shadow:none; padding:0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">JC <span>GoAI</span> · Tech Ed P4 TPD</div>
+    <div class="sub">Digital Worksheets — everything you type is saved on THIS device only. No account, no internet needed.</div>
+  </div>
+  <div id="whoami">
+    <span>Your name:</span><input type="text" id="me_name" placeholder="e.g. Ms. Chan">
+    <span>Group:</span><input type="text" id="me_group" placeholder="e.g. Group 3">
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>© The Hong Kong Jockey Club Charities Trust, Massachusetts Institute of Technology, and The Chinese University of Hong Kong 2026. Licensed under CC BY-SA 4.0.<br>
+Answers autosave to this browser (localStorage). Use “Download filled copy” to keep or share your work.</footer>
+
+<script>
+"use strict";
+/* ---------- form schemas ---------- */
+const F = {
+ s1: { tag:"Day 1 · Session 1 · Go Play!", title:"Worksheet – Name the Move",
+  intro:"For each Tech Ed P4 opening activity, name the strategy and note what it makes the learner do. Then steal the move for your own subject.",
+  parts:[
+   { h:"Part 1 – Guess the Prompt (every arcade game was vibe-coded: someone described it to an AI in plain language. Write the ONE prompt your table thinks created each game; after the reveal, note what the real prompt had that yours missed)",
+     table:{ cols:["Game","Our guessed prompt","What the real prompt had that we missed"],
+       rows:["🥟 Catch the Dumplings","🐛 Whack-a-Bug","🐼 Panda Maze Dash"], inputs:2 } },
+   { h:"Part 2 – Match the opener to the move (word bank: play-based hook · prediction · rapid voting / polling · prior-knowledge activation · teacher demo as hook · gallery exploration · pair brainstorm · role-play)",
+     table:{ cols:["Tech Ed P4 opening activity","Strategy name","What does it make every learner do?"],
+       rows:["Lesson 1: 'Is it AI?' vote + recall of AI in daily life","Lesson 2: QuickDraw drawing game","Lessons 3–4: Teachable Machine live demo","Lessons 5–6: Project Gallery free exploration","Lesson 7: Play with LLMs + 'Classify or Generate?' vote","Lesson 8: Brainstorm a superhero in pairs","Lessons 9–10: 'Chat with Chatty' free play","Lesson 11: Step-by-step reasoning role-play","Lesson 12: Whiteboard brainstorm","Today: Table Arcade + Guess the Prompt"], inputs:2 } },
+   { h:"Part 3 – Steal the move", fields:[
+      ["A Tech Ed / computing topic I teach where a play-then-predict opener would work well:"],
+      ["What would students play with, and what would they predict?"],
+      ["What prior knowledge does it activate?"],
+      ["What might go wrong, and which norm or nudge protects it?"]] },
+   { h:"Part 4 – Our norms", fields:[["Norm 1"],["Norm 2"],["Norm 3"],["Norm 4"],["Norm 5"]] }
+  ]},
+ s2: { tag:"Day 1 · Session 2 · Go Think!", title:"Worksheet – Lesson Teardown",
+  intro:"Log your Teachable Machine sprint, then strip a real Tech Ed P4 lesson down to its moves.",
+  parts:[
+   { h:"Part 1 – Build-test-iterate sprint log (the workshop's Teachable Machine sprint, a taste of Lessons 3–4 – separate from the lesson you tear down in Part 2)",
+     table:{ cols:["Round","What we changed","What happened","What that teaches us about training data"],
+       rows:["Build (baseline)","Test: the input that fooled it","Iterate 1","Iterate 2"], inputs:3 } },
+   { h:"Part 2 – Tear down your lesson", fields:[["Your group's lesson (1, 2, 3–4, 5–6, 7, 8, 9–10, 11 or 12):"]],
+     table:{ cols:["Activity in the lesson","Strategy / move (use the cheat sheet)","What must EVERY student do?","What evidence of learning does it produce?"],
+       rows:["Activity 1","Activity 2","Activity 3","Activity 4","Activity 5"], inputs:4, freeRow:true } },
+   { h:"Part 3 – Judge the design", fields:[
+      ["Which single move does the heaviest lifting in this lesson, and why?"],
+      ["Where might YOUR students struggle or disengage? What would you change?"],
+      ["Which move here would transfer best to another subject you teach?"]] }
+  ]},
+ s3: { tag:"Day 1 · Session 3 · Go Make!", title:"Scorecard – Worksheet Audit",
+  intro:"Score the worksheet 1–3 on each dimension with evidence, then redesign its weakest item: same space, more thinking.",
+  parts:[
+   { h:"Worksheet being audited", fields:[["Worksheet name (lesson + title):"]] },
+   { h:"Part 1 – Score the payload (1 = Needs work · 2 = Developing · 3 = Brilliant)",
+     score:{ rows:[
+      ["Thinking demand","Most items force reasoning, prediction, explanation or decision"],
+      ["Evidence value","Answers expose thinking and misconceptions the teacher can act on"],
+      ["Scaffolding","Structure guides without doing the thinking; support fades"],
+      ["Engagement","Learner makes choices, predictions or arguments they care about"],
+      ["Alignment","Every item practises or evidences a stated outcome"]] } },
+   { h:"Part 2 – Redesign the weakest item", fields:[
+      ["Which item scored lowest, and on which dimension?"],
+      ["Your redesign (write the new item in full):"],
+      ["Which dimension does the redesign raise, and how will you SEE the difference in student answers?"]] }
+  ]},
+ s4: { tag:"Day 1 · Session 4 · Go Reflect!", title:"Design Brief – Day 2 Preparation",
+  intro:"Register your group and topic before you leave. Tomorrow you walk in and start building immediately.",
+  parts:[
+   { h:"Part 1 – Your design group", fields:[
+      ["Group name"],["Members (3–4)"],["Your lesson topic (outside the 12 lessons)"],["Target level (P4 / P5 / P6)"],["Why this topic matters to your students"]] },
+   { h:"Part 2 – What your group will produce tomorrow: outcomes + outline (Studio I), worksheet + checkpoint + 15-min slice (Studio II). Nothing to type here – it is your Day 2 packing list." },
+   { h:"Part 3 – Day 1 reflection (solo, 5 quiet minutes)", fields:[
+      ["The move that felt most natural in my hands today:"],
+      ["The move that challenged me – and whether the discomfort is worth it:"],
+      ["My worry from this morning – answered or still open?"],
+      ["One thing I want my group to hold me to tomorrow:"]] },
+   { h:"Part 4 – Self-assessment: the moves checklist",
+     radios:{ opts:["Own it","Tried it","Not yet"], rows:[
+      "Play-based hook / rapid vote","Prior-knowledge activation","Think-Pair-Share + wait time","Worked example / mini-lesson","Build-test-iterate","Worksheet as formative assessment","Quick checks (CER, exit ticket, quiz, rubric)","Red–Blue critique / risk-spotting","Reflection routines"] } }
+  ]},
+ s5: { tag:"Day 2 · Session 5 · Design Studio I", title:"Canvas – Lesson Design",
+  intro:"Work backward: outcomes → learner profile → one move per phase → outline. Star the 15-minute slice you will teach.",
+  parts:[
+   { h:"Your lesson", fields:[["Group / Topic"],["Target level (P4 / P5 / P6)"]] },
+   { h:"1 – Learning outcomes (2–3, observable verbs). By the end of this lesson, students will be able to…",
+     table:{ cols:["#","Outcome (verb + what + how well)","Bloom level"], rows:["1","2","3"], inputs:2 } },
+   { h:"2 – Learner profile (fill BEFORE choosing activities)", fields:[
+      ["What do they already know or believe about this topic (including misconceptions)?"],
+      ["What diversity must the design serve? (language, disabilities, attention, confidence, devices)"],
+      ["One student who might struggle – the barrier, and your support:"],
+      ["One student who will race ahead – your stretch task:"]] },
+   { h:"3 – One move per phase (from your Strategy Cheat Sheet)",
+     table:{ cols:["Phase","Move you chose","'We chose it because…' (one sentence)"], rows:["Go Play!","Go Think!","Go Make!","Go Reflect!"], inputs:2 } },
+   { h:"4 – Lesson outline (40 minutes total; mark the 15-min slice with a ★)",
+     table:{ cols:["Phase","Activity","Min","What STUDENTS do","What the TEACHER does"], rows:["Play","Think","Make","Reflect"], inputs:4 } },
+   { h:"5 – Checkpoint sticky (from another group)", fields:[
+      ["Their CER comment ('I claim this design… my evidence is… because…'):"],
+      ["What we changed in response:"]] }
+  ]},
+ s6: { tag:"Day 2 · Session 6 · Design Studio II", title:"Template – Worksheet Builder",
+  intro:"Build your student worksheet in the left column; keep the designer's column honest. A blank that makes nobody think and tells you nothing gets cut.",
+  parts:[
+   { h:"Setup", fields:[["Lesson title"],["Outcome(s) this worksheet serves"],["Phase(s) it covers"]] },
+   { h:"Go Play! section", table:{ cols:["Item / blank (as the student will see it)","DESIGNER'S COLUMN – what must the student THINK? what do I LEARN? (R/T/E)"], rows:["Item 1","Item 2","Item 3"], inputs:2, freeRow:true } },
+   { h:"Go Think! section", table:{ cols:["Item / blank (as the student will see it)","DESIGNER'S COLUMN – what must the student THINK? what do I LEARN? (R/T/E)"], rows:["Item 1","Item 2","Item 3"], inputs:2, freeRow:true } },
+   { h:"Go Make! section", table:{ cols:["Item / blank (as the student will see it)","DESIGNER'S COLUMN – what must the student THINK? what do I LEARN? (R/T/E)"], rows:["Item 1","Item 2","Item 3"], inputs:2, freeRow:true } },
+   { h:"Go Reflect! section", table:{ cols:["Item / blank (as the student will see it)","DESIGNER'S COLUMN – what must the student THINK? what do I LEARN? (R/T/E)"], rows:["Item 1","Item 2","Item 3"], inputs:2, freeRow:true } },
+   { h:"Self-audit before you publish", checks:[
+      "Scored it with the Session 3 audit scorecard – and redesigned the weakest item",
+      "Our struggler (learner profile) can start the first item without help",
+      "Our fast finisher has a stretch item or extension",
+      "Every item earns at least one letter: R (records), T (thinks), E (evidence)",
+      "The formative checkpoint moment is marked on the sheet"] }
+  ]},
+ s6b:{ tag:"Day 2 · Session 6 · Design Studio II", title:"Prep Sheet – Microteaching Slice",
+  intro:"Plan your 15 minutes to the minute. Share the stage; make your named moves visible.",
+  parts:[
+   { h:"Setup", fields:[["Group / Topic"],["Outcome your slice targets"],["The 15 minutes you starred on the canvas"]] },
+   { h:"1 – Minute-by-minute plan",
+     table:{ cols:["Minutes","What happens","Who teaches","Named move (cheat sheet)","Students are doing…"], rows:["0–3","3–6","6–10","10–13","13–15"], inputs:4 } },
+   { h:"2 – Materials", checks:[
+      "Digital worksheet ready – peers will really fill it during the slice",
+      "Checkpoint written out in full (exact question / stems / criteria) and its moment marked in the plan",
+      "Slides or board plan ready (chalk talk is welcome – content over polish)"] },
+   { h:"3 – Keep / cut / swap: the Tech Ed P4 artifact we adapted",
+     table:{ cols:["Original artifact (lesson + name)","KEEP – because it does the work","CUT – because our students don't need it","SWAP – our content in its place"], rows:["Artifact"], inputs:4, headless:true } },
+   { h:"4 – Rehearsal check", checks:[
+      "Ran the first 3 minutes twice, timed",
+      "The clock math works: 15 minutes with real thinking time for students",
+      "Every group member teaches or facilitates something",
+      "Our named moves are VISIBLE – observers hunting for them will find them"] }
+  ]},
+ s7: { tag:"Day 2 · Session 7 · Microteaching", title:"Rubric – Peer Observation",
+  intro:"You just experienced this slice as a student. Now observe like a designer: rate 1–3 and give evidence for every rating. 1 = Needs work · 2 = Developing · 3 = Effective.",
+  parts:[
+   { h:"Round", fields:[["Group observed"]] },
+   { h:"Components", score:{ rows:[
+      ["Learning outcome","The slice targets a clear, stated outcome; you can say what students should be able to DO"],
+      ["Opening / hook","The first minutes activate curiosity or prior knowledge before explanation"],
+      ["Named moves in action","You can identify the strategies used – and they fit the content"],
+      ["Student activity","Students (you) spent more time thinking and doing than listening"],
+      ["Worksheet payload","Filling the worksheet made you think; blanks earn their place (R/T/E)"],
+      ["Formative checkpoint","A visible moment where learning was checked – and would have changed teaching"],
+      ["Inclusion","A struggler could start; a fast finisher had somewhere to go; participation was wide"],
+      ["Structure & pacing","The slice flowed; time for thinking was real, not squeezed"],
+      ["Closing","The slice landed somewhere: consolidation, share-out, or exit check"]] } },
+   { h:"Feedback to the group (say it, then send them this copy)", fields:[
+      ["Two moves I observed working (name them):"],
+      ["One CER suggestion: 'I claim… my evidence is… because…'"],
+      ["As your 'student', the moment I learned most was:"]] }
+  ]},
+ s8: { tag:"Day 2 · Session 8 · Revision & Feedback", title:"Worksheet – Revision & Rollout Plan",
+  intro:"Triangulate the evidence, make one concrete edit now, and plan the real classroom rollout.",
+  parts:[
+   { h:"Part 1 – Triangulate the evidence", fields:[
+      ["The filled worksheets: where 'students' shone, stalled, or wrote nonsense"],
+      ["The rubric scores: rows that repeat across observers"],
+      ["The spoken CER suggestions we noted"],
+      ["THE PATTERN (where the three agree) → our revision target"]] },
+   { h:"Part 2 – One concrete edit (made now, not later)", fields:[
+      ["BEFORE – the draft as taught"],["AFTER – the revision"],["Why this edit answers the evidence"]] },
+   { h:"Part 3 – The real rollout", fields:[
+      ["First class and date we will teach this lesson:"],
+      ["Evidence we will collect (students' worksheets, checkpoint responses, exit tickets):"],
+      ["Who observes or co-teaches (colleague, this group, co-design team):"],
+      ["When we will revise after round one:"],
+      ["One Tech Ed P4 lesson we will also edit with what we learned this week – and the edit:"]] },
+   { h:"Part 4 – Gallery harvest & commitment", fields:[
+      ["Ideas we are stealing from other groups (and for which class):"],
+      ["The keep/cut/swap decision we explained to visitors:"],
+      ["My commitment: within the first month of term, I will ______ and I will know it worked when ______"]] }
+  ]},
+ exit:{ tag:"Any session", title:"Exit Ticket",
+  intro:"Ninety seconds. Honest beats polished.",
+  parts:[
+   { h:"Today", fields:[
+      ["Which session is this exit ticket for?"],
+      ["One thing I learned or will steal:"],
+      ["One question I still have:"],
+      ["One word for today:"]] }
+  ]}
+};
+
+/* ---------- rendering ---------- */
+const nav = document.getElementById("nav"), main = document.getElementById("main");
+let fieldCounters = {};
+function fid(formKey){ fieldCounters[formKey] = (fieldCounters[formKey]||0)+1; return formKey+"_f"+fieldCounters[formKey]; }
+
+function render(){
+  for (const key of Object.keys(F)){
+    const f = F[key];
+    const btn = document.createElement("button");
+    btn.textContent = f.title.replace(/^(Worksheet|Scorecard|Template|Rubric|Canvas|Prep Sheet|Design Brief) – /,"");
+    btn.onclick = () => show(key);
+    btn.id = "nav_"+key;
+    nav.appendChild(btn);
+
+    const card = document.createElement("section");
+    card.className = "form-card"; card.id = "card_"+key;
+    let h = `<span class="session-tag">${f.tag}</span><h1>${f.title}</h1><p class="intro">${f.intro}</p>`;
+    for (const p of f.parts){
+      h += `<h2>${p.h}</h2>`;
+      if (p.fields) for (const [lab] of p.fields){
+        h += `<label>${lab}</label><textarea data-form="${key}" id="${fid(key)}"></textarea>`;
+      }
+      if (p.table){
+        h += `<table><tr>${p.table.cols.map(c=>`<th>${c}</th>`).join("")}</tr>`;
+        for (const r of p.table.rows){
+          h += `<tr>`;
+          if (!p.table.headless && !p.table.freeRow) h += `<td class="rowlabel">${r}</td>`;
+          else if (p.table.freeRow) h += `<td><div class="rowsub">${r}</div><textarea data-form="${key}" id="${fid(key)}"></textarea></td>`;
+          else h += `<td><textarea data-form="${key}" id="${fid(key)}"></textarea></td>`;
+          for (let i=0;i<p.table.inputs;i++) h += `<td><textarea data-form="${key}" id="${fid(key)}"></textarea></td>`;
+          h += `</tr>`;
+        }
+        h += `</table>`;
+      }
+      if (p.score){
+        h += `<table><tr><th>Component</th><th>What we look for</th><th>Rating</th><th>Evidence for your rating</th></tr>`;
+        for (const [name,desc] of p.score.rows){
+          h += `<tr><td class="rowlabel">${name}</td><td class="rowsub">${desc}</td>
+            <td><select data-form="${key}" id="${fid(key)}"><option value=""></option><option>1</option><option>2</option><option>3</option></select></td>
+            <td><textarea data-form="${key}" id="${fid(key)}"></textarea></td></tr>`;
+        }
+        h += `</table>`;
+      }
+      if (p.radios){
+        h += `<table><tr><th>Move</th>${p.radios.opts.map(o=>`<th>${o}</th>`).join("")}</tr>`;
+        for (const r of p.radios.rows){
+          const gid = fid(key);
+          h += `<tr><td class="rowlabel">${r}</td>`;
+          for (const o of p.radios.opts)
+            h += `<td style="text-align:center"><input type="radio" name="${gid}" value="${o}" data-form="${key}" data-radio="${gid}"></td>`;
+          h += `</tr>`;
+        }
+        h += `</table>`;
+      }
+      if (p.checks) for (const c of p.checks){
+        h += `<label class="check"><input type="checkbox" data-form="${key}" id="${fid(key)}"> <span style="font-weight:normal">${c}</span></label>`;
+      }
+    }
+    h += `<div class="btnbar">
+      <button class="b-save" onclick="downloadCopy('${key}')">⬇ Download filled copy (HTML)</button>
+      <button class="b-print" onclick="window.print()">🖨 Print / Save as PDF</button>
+      <button class="b-json" onclick="exportJSON('${key}')">Export data (JSON)</button>
+      <button class="b-clear" onclick="clearForm('${key}')">Clear this form</button>
+    </div>
+    <div class="autosave">Autosaves on this device as you type. Download a copy before switching devices.</div>`;
+    card.innerHTML = h;
+    main.appendChild(card);
+  }
+}
+render();
+
+/* ---------- persistence ---------- */
+const LS = "tpd2026_";
+function saveEl(el){
+  if (el.type === "checkbox") localStorage.setItem(LS+el.id, el.checked ? "1" : "");
+  else if (el.type === "radio"){ if (el.checked) localStorage.setItem(LS+el.dataset.radio, el.value); }
+  else localStorage.setItem(LS+el.id, el.value);
+}
+function restore(){
+  document.querySelectorAll("textarea, select, input[type=text], input[type=checkbox]").forEach(el=>{
+    const v = localStorage.getItem(LS+el.id);
+    if (v === null) return;
+    if (el.type === "checkbox") el.checked = v === "1"; else el.value = v;
+  });
+  document.querySelectorAll("input[type=radio]").forEach(el=>{
+    const v = localStorage.getItem(LS+el.dataset.radio);
+    if (v !== null && el.value === v) el.checked = true;
+  });
+}
+document.addEventListener("input", e => { if (e.target.matches("textarea, select, input")) saveEl(e.target); });
+["me_name","me_group"].forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener("input", ()=>localStorage.setItem(LS+id, el.value));
+});
+restore();
+
+/* ---------- navigation ---------- */
+function show(key){
+  document.querySelectorAll(".form-card").forEach(c=>c.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("card_"+key).classList.add("active");
+  document.getElementById("nav_"+key).classList.add("active");
+  localStorage.setItem(LS+"lastform", key);
+  window.scrollTo(0,0);
+}
+show((location.hash && location.hash.slice(1) in F) ? location.hash.slice(1) : (localStorage.getItem(LS+"lastform") || "s1"));
+
+/* ---------- export ---------- */
+function collect(key){
+  const card = document.getElementById("card_"+key), data = {};
+  card.querySelectorAll("textarea, select, input[type=checkbox]").forEach(el=>{
+    data[el.id] = el.type === "checkbox" ? (el.checked?"yes":"") : el.value;
+  });
+  const radios = {};
+  card.querySelectorAll("input[type=radio]").forEach(el=>{ if (el.checked) radios[el.dataset.radio] = el.value; });
+  return { name:document.getElementById("me_name").value, group:document.getElementById("me_group").value,
+           form:F[key].title, saved:new Date().toLocaleString(), data, radios };
+}
+function stamp(){
+  const n = document.getElementById("me_name").value || "anon";
+  const g = document.getElementById("me_group").value || "";
+  return (g? g+"_":"") + n.replace(/\s+/g,"_");
+}
+function dl(filename, text, type){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = filename; a.click(); URL.revokeObjectURL(a.href);
+}
+function exportJSON(key){
+  dl(`TPD_${key}_${stamp()}.json`, JSON.stringify(collect(key), null, 2), "application/json");
+}
+function downloadCopy(key){
+  const card = document.getElementById("card_"+key).cloneNode(true);
+  // bake current values into the clone
+  const live = document.getElementById("card_"+key);
+  const lt = live.querySelectorAll("textarea"), ct = card.querySelectorAll("textarea");
+  lt.forEach((el,i)=>{ ct[i].textContent = el.value; });
+  const ls = live.querySelectorAll("select"), cs = card.querySelectorAll("select");
+  ls.forEach((el,i)=>{ cs[i].outerHTML = `<strong>${el.value||"—"}</strong>`; });
+  const lc = live.querySelectorAll("input"), cc = card.querySelectorAll("input");
+  lc.forEach((el,i)=>{
+    if (el.type==="checkbox") cc[i].outerHTML = el.checked ? "☑" : "☐";
+    else if (el.type==="radio") cc[i].outerHTML = el.checked ? "●" : "○";
+  });
+  card.querySelector(".btnbar")?.remove(); card.querySelector(".autosave")?.remove();
+  const meta = `<p style="font-size:12px;color:#5a6390">Filled by: <b>${document.getElementById("me_name").value||"—"}</b> · Group: <b>${document.getElementById("me_group").value||"—"}</b> · ${new Date().toLocaleString()}</p>`;
+  const css = document.querySelector("style").innerHTML;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${F[key].title} – ${stamp()}</title>
+    <style>${css} .form-card{display:block !important; box-shadow:none;} textarea{border:1px solid #eee; background:#fff; min-height:0;} body{background:#fff;}</style></head>
+    <body><div style="max-width:900px;margin:20px auto"><div style="font-weight:bold;color:#1F2A63">JC GoAI · Tech Ed P4 TPD Workshop</div>${meta}${card.outerHTML}</div></body></html>`;
+  dl(`TPD_${F[key].title.replace(/[^A-Za-z0-9]+/g,"_")}_${stamp()}.html`, html, "text/html");
+}
+function clearForm(key){
+  if (!confirm("Clear everything in this form on this device?")) return;
+  const card = document.getElementById("card_"+key);
+  card.querySelectorAll("textarea, select").forEach(el=>{ el.value=""; localStorage.removeItem(LS+el.id); });
+  card.querySelectorAll("input[type=checkbox]").forEach(el=>{ el.checked=false; localStorage.removeItem(LS+el.id); });
+  card.querySelectorAll("input[type=radio]").forEach(el=>{ el.checked=false; localStorage.removeItem(LS+el.dataset.radio); });
+}
+</script>
+</body>
+</html>

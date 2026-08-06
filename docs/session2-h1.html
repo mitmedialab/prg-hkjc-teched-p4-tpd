@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheat Sheet - Active-Learning Strategy Toolkit</title><style>
+  :root{--navy:#1F2A63;--yellow:#FFD10F;}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#F4F6FB;color:var(--navy);}
+  header{background:var(--navy);color:#fff;padding:26px 20px;text-align:center;}
+  header h1{margin:0 0 4px;font-size:26px;} header h1 span{color:var(--yellow);}
+  header .time{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:bold;
+    font-size:13px;padding:4px 14px;border-radius:14px;margin:8px 0 4px;}
+  header p{margin:6px auto 0;opacity:.85;font-size:14px;max-width:640px;}
+  a.back{color:var(--yellow);font-size:13px;text-decoration:none;display:inline-block;margin-bottom:8px;}
+  main{max-width:860px;margin:26px auto 50px;padding:0 16px;}
+  h2{font-size:17px;border-bottom:3px solid var(--yellow);padding-bottom:5px;margin:30px 0 14px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+  a.file{background:#fff;border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--navy);
+    box-shadow:0 2px 8px rgba(31,42,99,.12);display:flex;gap:10px;align-items:center;font-size:13.5px;}
+  a.file:hover{box-shadow:0 4px 12px rgba(31,42,99,.25);}
+  a.file .ic{font-size:24px;} a.file b{display:block;font-size:13.5px;}
+  a.file small{color:#5a6390;font-size:11px;}
+  a.big{display:inline-block;background:var(--navy);color:#fff;font-weight:bold;padding:12px 20px;
+    border-radius:10px;text-decoration:none;font-size:14px;margin:4px 8px 4px 0;}
+  a.big.alt{background:var(--yellow);color:var(--navy);}
+  ul.read{list-style:none;padding:0;margin:0;}
+  ul.read li{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:8px;font-size:13.5px;
+    box-shadow:0 2px 8px rgba(31,42,99,.12);}
+  ul.read a{color:#1155CC;}
+  .note{font-size:12px;color:#5a6390;margin-top:10px;}
+  footer{text-align:center;font-size:11px;color:#5a6390;padding:18px;}
+
+  .exwrap{max-width:860px;margin:26px auto 50px;background:#fff;border-radius:12px;
+    box-shadow:0 2px 10px rgba(31,42,99,.12);padding:26px 30px;}
+  .exwrap table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;}
+  .exwrap th,.exwrap td{border:1px solid #c3c9e0;padding:6px 8px;text-align:left;vertical-align:top;}
+  .exwrap th{background:var(--navy);color:#fff;font-size:12.5px;}
+  .exwrap h1{font-size:20px;} .exwrap h2,.exwrap h3{font-size:15.5px;border-bottom:2px solid var(--yellow);padding-bottom:4px;}
+  .banner{background:var(--yellow);color:var(--navy);font-weight:bold;font-size:13px;
+    padding:10px 16px;border-radius:10px;margin-bottom:16px;}
+</style></head><body>
+<header><a class="back" href="../session2.html">← Session 2</a>
+<h1>Cheat Sheet - Active-Learning Strategy Toolkit</h1></header>
+<div class="exwrap"><p>Every strategy below is used somewhere in the Tech Ed P4 lessons – and every one works for any Tech Ed topic you design yourself (and in your other subjects too). Star the moves you already own; circle the ones you want to grow. Reach for this sheet whenever you design or edit a lesson (you will use it in the Day 2 Design Studio).</p>
+<h1 id="opening-moves-start-the-thinking">Opening moves – start the thinking</h1>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Strategy</strong></th>
+<th><strong>What it looks like</strong></th>
+<th><strong>Why / when to use it</strong></th>
+<th><strong>Where Tech Ed P4 uses it</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Play-based / experiential hook</td>
+<td>Learners play with the idea before any explanation</td>
+<td><p>Creates curiosity and shared experience to teach from</p>
+<p>use to open a new topic</p></td>
+<td><p>L1 'Is it AI?'</p>
+<p>L2 QuickDraw</p>
+<p>L3–4 demo</p>
+<p>L5–6 gallery</p>
+<p>L7 LLM play</p>
+<p>L9–10 Chat with Chatty</p></td>
+</tr>
+<tr class="even">
+<td>Rapid voting / polling</td>
+<td>Everyone commits publicly to a low-stakes answer (cards, hands, corners)</td>
+<td><p>100% participation in seconds</p>
+<p>surfaces misconceptions</p>
+<p>use as opener or quick check</p></td>
+<td><p>L1 'Is it AI?'</p>
+<p>L7 'Classify or Generate?'</p></td>
+</tr>
+<tr class="odd">
+<td>Prior-knowledge activation</td>
+<td>Recall or brainstorm what learners already know before new input</td>
+<td><p>New learning sticks to old knowledge (Ambrose)</p>
+<p>use before every new concept</p></td>
+<td><p>L1 AI in daily life</p>
+<p>L8 superhero brainstorm</p>
+<p>L12 whiteboard brainstorm</p></td>
+</tr>
+</tbody>
+</table>
+<h1 id="core-moves-make-thinking-visible">Core moves – make thinking visible</h1>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Strategy</strong></th>
+<th><strong>What it looks like</strong></th>
+<th><strong>Why / when to use it</strong></th>
+<th><strong>Where Tech Ed P4 uses it</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Think-Pair-Share</td>
+<td>30s solo think, 2 min pair talk, then share-out</td>
+<td><p>Everyone thinks before anyone speaks</p>
+<p>rehearsal lowers speaking stakes</p></td>
+<td><p>L2 mini-lesson</p>
+<p>L7 video + TPS</p>
+<p>workshop debriefs</p></td>
+</tr>
+<tr class="even">
+<td>Worked example / teacher demo</td>
+<td>Expert reasons aloud through a solved case before learners try</td>
+<td><p>Cuts cognitive load for novices (Clark &amp; Mayer)</p>
+<p>use before independent practice</p></td>
+<td><p>L3–4 Teachable Machine demo</p>
+<p>L5–6 Bunny Ears demo</p>
+<p>L7 LLM demo</p>
+<p>L8 prompt examples</p>
+<p>L9–10 system-prompt example</p>
+<p>L11 think-aloud</p></td>
+</tr>
+<tr class="odd">
+<td>Mini-lesson</td>
+<td>5–10 minutes of focused input sandwiched between activities</td>
+<td><p>Input lands when learners already need it</p>
+<p>keep it short and just-in-time</p></td>
+<td><p>L2 coding vs learning</p>
+<p>L7 how GenAI works</p>
+<p>L8 prompt engineering</p>
+<p>L9–10 system prompts</p>
+<p>L11 ethics mini-lecture</p></td>
+</tr>
+<tr class="even">
+<td>Guided inquiry / learning by doing</td>
+<td>Learners build or investigate with scaffolds, discovering the concept</td>
+<td><p>Making drives understanding</p>
+<p>use when the concept can be discovered</p></td>
+<td><p>L2 Silly Eyeglasses</p>
+<p>L3–4 train a classifier</p>
+<p>L5–6 AI project</p>
+<p>L7 hide-the-elephant</p>
+<p>L8 superhero</p>
+<p>L9–10 chatbot</p></td>
+</tr>
+<tr class="odd">
+<td>Build-test-iterate</td>
+<td>Make it, break it, diagnose, improve – logged each round</td>
+<td><p>The failure is the teacher</p>
+<p>builds engineering habits of mind</p></td>
+<td><p>L3–4 train-test-evaluate</p>
+<p>L5–6 make &amp; playtest</p>
+<p>L8 prompt iteration</p>
+<p>L9–10 chatbot build</p></td>
+</tr>
+<tr class="even">
+<td>Role-play / think-aloud</td>
+<td>Learners (or teacher) act out reasoning step by step</td>
+<td><p>Makes invisible reasoning visible</p>
+<p>use for processes and perspectives</p></td>
+<td>L11 step-by-step reasoning role-play &amp; think-aloud</td>
+</tr>
+<tr class="odd">
+<td>Jigsaw</td>
+<td>Each group masters a different piece, then teaches the room</td>
+<td>Positive interdependence – everyone's piece matters</td>
+<td>This workshop's lesson teardown</td>
+</tr>
+</tbody>
+</table>
+<h1 id="making-scaffolding-moves">Making &amp; scaffolding moves</h1>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Strategy</strong></th>
+<th><strong>What it looks like</strong></th>
+<th><strong>Why / when to use it</strong></th>
+<th><strong>Where Tech Ed P4 uses it</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Template / design-sheet scaffold</td>
+<td>A structured sheet walks learners through ideate → design → make</td>
+<td><p>Scaffolds keep working memory on the thinking, not the logistics</p>
+<p>fade them over time</p></td>
+<td><p>L5–6 project design sheet</p>
+<p>L9–10 system-prompt template</p>
+<p>L11 Ethical Matrix</p>
+<p>L12 responsible-use checklist</p></td>
+</tr>
+<tr class="even">
+<td>Human-centered design framing</td>
+<td>Start from who the user/learner is and what they need</td>
+<td><p>Anchors making in empathy</p>
+<p>decide audience before mechanics</p></td>
+<td>L5–6 design your AI project (for a real user)</td>
+</tr>
+<tr class="odd">
+<td>Pair / team collaboration</td>
+<td>Structured pair or small-group work with roles</td>
+<td><p>Talk is thinking</p>
+<p>roles stop free-riding</p></td>
+<td>L2, L5–6, L8, L9–10, L11, L12</td>
+</tr>
+<tr class="even">
+<td>Playtesting</td>
+<td>Peers try your creation and give structured feedback</td>
+<td><p>Authentic audience</p>
+<p>feedback while there is still time to fix</p></td>
+<td><p>L5–6 playtest &amp; feedback</p>
+<p>Day 2 microteaching</p></td>
+</tr>
+</tbody>
+</table>
+<h1 id="critical-closing-moves">Critical &amp; closing moves</h1>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Strategy</strong></th>
+<th><strong>What it looks like</strong></th>
+<th><strong>Why / when to use it</strong></th>
+<th><strong>Where Tech Ed P4 uses it</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claim-Evidence-Reasoning</td>
+<td>State a claim, back it with evidence, explain the link</td>
+<td><p>Turns opinions into arguments</p>
+<p>use in share-outs and feedback</p></td>
+<td><p>L2 CER share-out</p>
+<p>L11 ethics reasoning</p>
+<p>Day 2 peer feedback</p></td>
+</tr>
+<tr class="even">
+<td>Risk-spotting / critical analysis</td>
+<td>Structured questions: who could this harm? what if it is wrong?</td>
+<td>A thinking routine for ethics that works in any subject</td>
+<td><p>L3–4 algorithmic bias</p>
+<p>L11 ethical issues + Ethical Matrix</p></td>
+</tr>
+<tr class="odd">
+<td>Red-Blue critique</td>
+<td>One team attacks an idea's risks, one defends with safeguards</td>
+<td>Roles make critique safe and rigorous</td>
+<td><p>L11 responsible-use pairs</p>
+<p>L12 Red-Blue team debate</p></td>
+</tr>
+<tr class="even">
+<td>Iterative refinement</td>
+<td>Revise your work from feedback, then say what changed</td>
+<td><p>Normalises drafts</p>
+<p>closes the feedback loop</p></td>
+<td><p>L7 prompts</p>
+<p>L8 superhero story</p>
+<p>L9–10 chatbot</p>
+<p>L11–12 recommendations</p>
+<p>Day 2 revision</p></td>
+</tr>
+<tr class="odd">
+<td>Whole-class share-out / debrief</td>
+<td>Structured closing: groups report, teacher connects threads</td>
+<td><p>Consolidates learning</p>
+<p>celebrates work publicly</p></td>
+<td>All 12 lessons (L1–L12)</td>
+</tr>
+<tr class="even">
+<td>Reflection routines / exit tickets</td>
+<td>Short written reflection on learning, confusion, next steps</td>
+<td><p>Metacognition cements learning</p>
+<p>gives you formative data</p></td>
+<td><p>L1 quiz reflection</p>
+<p>L2 exit ticket</p>
+<p>L7 homework</p>
+<p>L8 share-out</p>
+<p>L11, L12 reflections</p>
+<p>workshop exit cards</p></td>
+</tr>
+<tr class="odd">
+<td>Gallery / showcase walk</td>
+<td><p>Work displayed</p>
+<p>learners tour, compare, leave comments</p></td>
+<td>Authentic audience without presentation anxiety</td>
+<td><p>L5–6 project gallery</p>
+<p>L9–10 chatbot showcase</p>
+<p>Day 2 closing</p></td>
+</tr>
+</tbody>
+</table>
+<h1 id="section"></h1>
+<h1 id="beyond-the-12-lessons-strategies-worth-trying">Beyond the 12 lessons – strategies worth trying</h1>
+<p>None of these appear in the Tech Ed P4 lessons yet – which makes them perfect candidates for your own designs (Day 2) and for editing the lessons later.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Strategy</strong></th>
+<th><strong>What it looks like</strong></th>
+<th><strong>Why try it in Tech Ed</strong></th>
+<th><strong>Where it comes from</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Peer Instruction (vote – discuss – revote)</td>
+<td><p>Rapid vote on a concept question, pairs argue their answers, then REVOTE on the same question</p>
+<p>explain only if the revote is still split</p></td>
+<td>Upgrades the L1/L7 votes: the peer discussion does the teaching, and you get misconception data twice</td>
+<td><p>Mazur</p>
+<p>Kaufman– Freeman et al., active learning readings</p></td>
+</tr>
+<tr class="even">
+<td>PRIMM (Predict – Run – Investigate – Modify – Make)</td>
+<td>Students predict what given code does, run it to check, investigate how it works, modify it, then make their own</td>
+<td><p>Purpose-built for teaching programming</p>
+<p>the natural classroom sequel to Guess the Prompt</p></td>
+<td>CS education (Sentance) – fits Scratch, RAISE and chatbot lessons</td>
+</tr>
+<tr class="odd">
+<td>Parsons problems</td>
+<td><p>Working code cut into shuffled blocks</p>
+<p>students re-order the blocks to make it run</p></td>
+<td>Teaches program structure without syntax frustration – great for mixed-ability Scratch classes</td>
+<td>CS education research</td>
+</tr>
+<tr class="even">
+<td>Pair-programming roles (driver / navigator)</td>
+<td><p>One types, one guides and checks</p>
+<p>roles swap every few minutes on a timer</p></td>
+<td>Stops the confident student doing everything – strengthens every pair task in L2–L10</td>
+<td>CS classroom practice</td>
+</tr>
+<tr class="odd">
+<td>Rubber-duck explaining</td>
+<td>Before asking the teacher, a stuck student explains their code line by line to a partner (or a toy duck)</td>
+<td>Builds independent debugging habits and shrinks the hands-up queue</td>
+<td>CS classroom practice</td>
+</tr>
+<tr class="even">
+<td>1-2-4-All (snowball)</td>
+<td>Solo think, pairs compare, pairs merge to fours, each four reports ONE best idea</td>
+<td>Scales Think-Pair-Share to big questions and big classes – every voice still heard</td>
+<td>Kaufman– interactive techniques handout</td>
+</tr>
+<tr class="odd">
+<td>Muddiest point</td>
+<td>60 seconds at the end: 'the thing I understood LEAST today was…'</td>
+<td>The honest cousin of the exit ticket – surfaces confusion students will not raise aloud</td>
+<td>Kaufman– formative assessment tip sheet</td>
+</tr>
+<tr class="even">
+<td>Concept mapping</td>
+<td>Students draw the unit's ideas (AI, data, model, training, bias…) as a linked map</td>
+<td><p>Makes connections between lessons visible</p>
+<p>strong revision move before quizzes</p></td>
+<td>Kaufman– How People Learn</td>
+</tr>
+<tr class="odd">
+<td>Fishbowl discussion</td>
+<td><p>Inner circle discusses</p>
+<p>outer circle observes with a listening task</p>
+<p>then swap</p></td>
+<td>A structured whole-class debate format beyond Red–Blue</td>
+<td>Kaufman– Svinicki &amp; McKeachie, facilitating discussions</td>
+</tr>
+<tr class="even">
+<td>Traffic-light confidence signals</td>
+<td>A green / yellow / red cup or card on each table shows how the group is coping mid-task</td>
+<td>Live formative signal during Make phases – you see who needs you without stopping the room</td>
+<td>Assessment-for-learning classroom practice</td>
+</tr>
+</tbody>
+</table>
+<h1 id="facilitation-nudges-use-with-everything-above">Facilitation nudges (use with everything above)</h1>
+<ul>
+<li><p>Wait time: 3–5 silent seconds after every question.</p></li>
+<li><p>Think first, talk second: solo → pair → room.</p></li>
+<li><p>Warm calling: invite ideas you overheard in pairs; never ambush.</p></li>
+<li><p>Praise process, not person – and normalise struggle: 'stuck' is where learning happens.</p></li>
+</ul>
+</div><footer>© The Hong Kong Jockey Club Charities Trust, Massachusetts Institute of Technology, and The Chinese University of Hong Kong 2026. Licensed under CC BY-SA 4.0.</footer></body></html>

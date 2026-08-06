@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canvas - Lesson Design – worked example</title><style>
+  :root{--navy:#1F2A63;--yellow:#FFD10F;}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#F4F6FB;color:var(--navy);}
+  header{background:var(--navy);color:#fff;padding:26px 20px;text-align:center;}
+  header h1{margin:0 0 4px;font-size:26px;} header h1 span{color:var(--yellow);}
+  header .time{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:bold;
+    font-size:13px;padding:4px 14px;border-radius:14px;margin:8px 0 4px;}
+  header p{margin:6px auto 0;opacity:.85;font-size:14px;max-width:640px;}
+  a.back{color:var(--yellow);font-size:13px;text-decoration:none;display:inline-block;margin-bottom:8px;}
+  main{max-width:860px;margin:26px auto 50px;padding:0 16px;}
+  h2{font-size:17px;border-bottom:3px solid var(--yellow);padding-bottom:5px;margin:30px 0 14px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
+  a.file{background:#fff;border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--navy);
+    box-shadow:0 2px 8px rgba(31,42,99,.12);display:flex;gap:10px;align-items:center;font-size:13.5px;}
+  a.file:hover{box-shadow:0 4px 12px rgba(31,42,99,.25);}
+  a.file .ic{font-size:24px;} a.file b{display:block;font-size:13.5px;}
+  a.file small{color:#5a6390;font-size:11px;}
+  a.big{display:inline-block;background:var(--navy);color:#fff;font-weight:bold;padding:12px 20px;
+    border-radius:10px;text-decoration:none;font-size:14px;margin:4px 8px 4px 0;}
+  a.big.alt{background:var(--yellow);color:var(--navy);}
+  ul.read{list-style:none;padding:0;margin:0;}
+  ul.read li{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:8px;font-size:13.5px;
+    box-shadow:0 2px 8px rgba(31,42,99,.12);}
+  ul.read a{color:#1155CC;}
+  .note{font-size:12px;color:#5a6390;margin-top:10px;}
+  footer{text-align:center;font-size:11px;color:#5a6390;padding:18px;}
+
+  .exwrap{max-width:860px;margin:26px auto 50px;background:#fff;border-radius:12px;
+    box-shadow:0 2px 10px rgba(31,42,99,.12);padding:26px 30px;}
+  .exwrap table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;}
+  .exwrap th,.exwrap td{border:1px solid #c3c9e0;padding:6px 8px;text-align:left;vertical-align:top;}
+  .exwrap th{background:var(--navy);color:#fff;font-size:12.5px;}
+  .exwrap h1{font-size:20px;} .exwrap h2,.exwrap h3{font-size:15.5px;border-bottom:2px solid var(--yellow);padding-bottom:4px;}
+  .banner{background:var(--yellow);color:var(--navy);font-weight:bold;font-size:13px;
+    padding:10px 16px;border-radius:10px;margin-bottom:16px;}
+</style></head><body>
+<header><a class="back" href="../session5.html">← Session 5</a>
+<h1>Canvas - Lesson Design – <span>worked example</span></h1></header>
+<div class="exwrap"><div class="banner">🌟 Worked example, read-only – one possible good answer, not THE answer. Fill your own in the digital worksheet.</div><p>Worked example – one possible good answer, not THE answer. This example follows the 'AI Detectives' group (deepfakes &amp; media literacy, P5) through the whole Design Studio.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Group / Topic</strong></th>
+<th>AI Detectives – Deepfakes &amp; media literacy: 'Can you trust your eyes?'</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Target level (P4 / P5 / P6)</strong></td>
+<td>P4</td>
+</tr>
+</tbody>
+</table>
+<h1 id="learning-outcomes">1 – Learning outcomes</h1>
+<table>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Outcome (verb + what + how well)</strong></th>
+<th><strong>Bloom level</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Identify three visual clues that a video or image may be AI-generated (hands/edges, lighting mismatch, unnatural blinking or voice sync)</td>
+<td>Understand / Analyse</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Evaluate a suspicious clip using the 3-clue checklist and justify a Real/Fake verdict with at least two pieces of evidence</td>
+<td>Evaluate</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Design one rule for sharing videos responsibly in our class group chat</td>
+<td>Create</td>
+</tr>
+</tbody>
+</table>
+<h1 id="learner-profile">2 – Learner profile</h1>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Question</strong></th>
+<th><strong>Your notes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What do they already know or believe (incl. misconceptions)?</td>
+<td>They watch shorts daily and share without checking. Misconceptions: 'videos don't lie' and 'only celebrities get deepfaked'.</td>
+</tr>
+<tr class="even">
+<td>What diversity must the design serve?</td>
+<td>Four EAL students – clue names must be visual icons, not vocabulary. Mixed device confidence. One student sensitive about photos of himself – we will only use provided clips, never students' own faces.</td>
+</tr>
+<tr class="odd">
+<td>One student who might struggle – barrier and support:</td>
+<td>K. reads slowly – the checklist uses icons + one-word labels, and pairs read together before writing.</td>
+</tr>
+<tr class="even">
+<td>One student who will race ahead – stretch task:</td>
+<td>J. finishes fast – stretch: find one REAL clip that looks fake, and explain why it fools people (harder than spotting fakes).</td>
+</tr>
+</tbody>
+</table>
+<h1 id="one-move-per-phase">3 – One move per phase</h1>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Phase</strong></th>
+<th><strong>Move you chose</strong></th>
+<th><strong>'We chose it because…' (one sentence)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Go Play!</td>
+<td>Rapid vote: 'Real or Fake?' on 6 short clips</td>
+<td>It exposes their overconfidence in two minutes – the wrong votes ARE the hook.</td>
+</tr>
+<tr class="even">
+<td>Go Think!</td>
+<td>Worked example: teacher thinks aloud spotting clues in one fake</td>
+<td>Novices need to see expert noticing before they can notice – clue-spotting is a pattern, not a fact.</td>
+</tr>
+<tr class="odd">
+<td>Go Make!</td>
+<td>Pair investigation with the clue checklist on two new clips</td>
+<td>Applying the checklist with evidence IS outcome 2 – so it must be what students spend most time doing.</td>
+</tr>
+<tr class="even">
+<td>Go Reflect!</td>
+<td>CER verdict share-out</td>
+<td>Verdicts need evidence, not vibes – and it rehearses respectful disagreement about media.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="lesson-outline-40-minutes-microteaching-slice">4 – Lesson outline (40 minutes; ★ = microteaching slice)</h1>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Phase</strong></th>
+<th><strong>Activity</strong></th>
+<th><strong>Min</strong></th>
+<th><strong>What STUDENTS do</strong></th>
+<th><strong>What the TEACHER does</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Play</td>
+<td>'Real or Fake?' vote on 6 clips</td>
+<td>8</td>
+<td>Vote each clip, argue with neighbour after each reveal</td>
+<td>Run votes, keep tally on board, reveal nothing about clues yet</td>
+</tr>
+<tr class="even">
+<td>Think ★</td>
+<td>Clue walkthrough on one fake</td>
+<td>10</td>
+<td>Spot clues with the teacher, name the 3 clue types on their sheet</td>
+<td><p>Think aloud</p>
+<p>deliberately notice slowly so students beat me to it</p></td>
+</tr>
+<tr class="odd">
+<td>Make ★</td>
+<td>Detective pairs: 2 clips + checklist</td>
+<td>15</td>
+<td>Investigate, mark clues found, write verdict + 2 evidence points</td>
+<td><p>Circulate</p>
+<p>ask 'what would change your mind?'</p>
+<p>run the checkpoint</p></td>
+</tr>
+<tr class="even">
+<td>Reflect</td>
+<td>CER verdicts</td>
+<td>7</td>
+<td><p>Two pairs present verdicts with evidence</p>
+<p>class responds</p></td>
+<td><p>Warm call from what I overheard</p>
+<p>close with the sharing-rule question</p></td>
+</tr>
+</tbody>
+</table>
+<h1 id="checkpoint-sticky-from-another-group">5 – Checkpoint sticky (from another group)</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Their comment</th>
+<th>"I claim the Make phase may overrun – my evidence: 2 clips × investigation + writing in 15 minutes, and the plan counts no setup time – because video loading always eats minutes."</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Our response</td>
+<td><p>Cut to guaranteed 1 clip + second clip as extension</p>
+<p>pre-load both clips on the devices before the lesson.</p></td>
+</tr>
+</tbody>
+</table>
+</div><footer>© The Hong Kong Jockey Club Charities Trust, Massachusetts Institute of Technology, and The Chinese University of Hong Kong 2026. Licensed under CC BY-SA 4.0.</footer></body></html>

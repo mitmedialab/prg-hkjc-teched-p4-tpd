@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch the Dumplings</title>
+<style>
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#1F2A63; color:#fff;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; touch-action:none; }
+  header { display:flex; gap:18px; align-items:center; margin:12px 0 6px; font-size:16px; flex-wrap:wrap; justify-content:center;}
+  header b { color:#FFD10F; }
+  canvas { background:#FDF6E3; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.4); max-width:94vw; }
+  .btns { display:flex; gap:30px; margin:10px 0; }
+  .btns button { font-size:30px; width:84px; height:56px; border:none; border-radius:10px; background:#FFD10F; color:#1F2A63; }
+  #overlay { position:fixed; inset:0; background:rgba(31,42,99,.93); display:flex; flex-direction:column;
+             align-items:center; justify-content:center; text-align:center; padding:20px; }
+  #overlay h1 { font-size:34px; margin:0 0 8px;} #overlay .big{font-size:64px;}
+  #overlay p { max-width:420px; font-size:15px; }
+  #overlay button { font-size:18px; font-weight:bold; padding:12px 26px; border:none; border-radius:10px;
+                    background:#FFD10F; color:#1F2A63; cursor:pointer; margin-top:12px;}
+  a.back { color:#FFD10F; font-size:13px; margin:6px; }
+</style>
+</head>
+<body>
+<header>🥟 <span>Score: <b id="score">0</b></span> <span>Lives: <b id="lives">❤️❤️❤️</b></span></header>
+<canvas id="c" width="420" height="560"></canvas>
+<div class="btns"><button id="L">◀</button><button id="R">▶</button></div>
+<a class="back" href="arcade.html">← back to arcade</a>
+<div id="overlay">
+  <div class="big">🥟</div><h1>Catch the Dumplings</h1>
+  <p>Move the bamboo steamer with the arrow keys (or the buttons) and catch the falling dumplings.
+     Miss three and the kitchen closes. It gets faster…</p>
+  <button onclick="start()">Play</button>
+</div>
+<script>
+"use strict";
+const cv=document.getElementById("c"), g=cv.getContext("2d");
+const scoreEl=document.getElementById("score"), livesEl=document.getElementById("lives");
+const overlay=document.getElementById("overlay");
+let basket, drops, score, lives, speed, spawnGap, lastSpawn, running=false, keys={};
+function reset(){ basket={x:cv.width/2-45, y:cv.height-70, w:90, h:34};
+  drops=[]; score=0; lives=3; speed=2.2; spawnGap=1100; lastSpawn=0; }
+function start(){ reset(); overlay.style.display="none"; running=true; requestAnimationFrame(loop); paint(); }
+function gameOver(){ running=false;
+  overlay.innerHTML=`<div class="big">🍽️</div><h1>Kitchen closed!</h1>
+   <p>You caught <b style="color:#FFD10F">${score}</b> dumplings.</p>
+   <button onclick="start()">Play again</button><br><a class="back" href="arcade.html">← back to arcade</a>`;
+  overlay.style.display="flex"; }
+document.addEventListener("keydown",e=>{ keys[e.key]=true; if(e.key.startsWith("Arrow")) e.preventDefault(); });
+document.addEventListener("keyup",e=>{ keys[e.key]=false; });
+function hold(btn,key){ const el=document.getElementById(btn);
+  ["pointerdown","touchstart"].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();keys[key]=true;}));
+  ["pointerup","pointerleave","touchend"].forEach(ev=>el.addEventListener(ev,()=>keys[key]=false)); }
+hold("L","ArrowLeft"); hold("R","ArrowRight");
+let lastT=0;
+function loop(t){ if(!running) return;
+  const dt=Math.min(32, t-lastT||16); lastT=t;
+  if(keys.ArrowLeft) basket.x-=0.32*dt; if(keys.ArrowRight) basket.x+=0.32*dt;
+  basket.x=Math.max(0, Math.min(cv.width-basket.w, basket.x));
+  if(t-lastSpawn>spawnGap){ lastSpawn=t;
+    drops.push({x:20+Math.random()*(cv.width-40), y:-20, r:16, v:speed*(0.8+Math.random()*0.5)}); }
+  for(const d of drops) d.y+=d.v*dt/16;
+  for(let i=drops.length-1;i>=0;i--){ const d=drops[i];
+    if(d.y>basket.y-6 && d.y<basket.y+basket.h && d.x>basket.x-8 && d.x<basket.x+basket.w+8){
+      drops.splice(i,1); score++; scoreEl.textContent=score;
+      if(score%5===0){ speed+=0.5; spawnGap=Math.max(420, spawnGap-90); } }
+    else if(d.y>cv.height+20){ drops.splice(i,1); lives--;
+      livesEl.textContent="❤️".repeat(lives)||"💔"; if(lives<=0){ paint(); gameOver(); return; } } }
+  paint(); requestAnimationFrame(loop); }
+function paint(){ g.clearRect(0,0,cv.width,cv.height);
+  g.fillStyle="#F6E9C9"; g.fillRect(0,cv.height-26,cv.width,26); // table
+  g.font="26px serif"; for(const d of drops) g.fillText("🥟", d.x-13, d.y+9);
+  g.font="40px serif"; g.fillText("🧺", basket.x+basket.w/2-20, basket.y+30);
+  g.strokeStyle="#B78B3A"; g.lineWidth=3; g.strokeRect(basket.x, basket.y, basket.w, 8); }
+reset(); paint();
+</script>
+</body>
+</html>
