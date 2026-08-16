@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Practice — Microteaching Bingo</title>
+<style>
+  :root{
+    --navy:#1F3864; --navy-soft:#E8EDF6; --paper:#FFF; --page:#F4F6FA;
+    --neutral:#F5F7FB; --neutral-line:#C9D3E4;
+    --green:#2E6B4F; --green-fill:#E4F2EA; --green-line:#7FBE9E;
+    --amber:#9C5A00; --amber-fill:#FBEDDB; --amber-line:#E0A24E;
+    --ink:#222; --muted:#6B7280; --rule:#C9D3E4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:26px 18px 60px;background:var(--page);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  h1{font-size:34px;line-height:1.1;color:var(--navy);margin:0 0 6px;letter-spacing:-.01em}
+  .sub{font-size:15px;color:#555;font-style:italic;margin:0 0 18px}
+  .topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+  .field{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .field input{font:inherit;font-size:14px;color:var(--ink);padding:7px 10px;border:1px solid var(--rule);
+    border-radius:8px;background:var(--paper);min-width:180px}
+  .field input:focus{outline:2px solid var(--navy);outline-offset:1px}
+  .spacer{flex:1}
+  .btn{font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;
+    border:1px solid var(--rule);background:var(--paper);color:var(--navy)}
+  .btn:hover{background:var(--navy-soft)}
+  .brief{background:#F2F5FA;border:1px solid var(--rule);border-radius:12px;padding:15px 18px;
+    margin-bottom:20px;font-size:14px;line-height:1.55}
+  .brief h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:0 0 8px}
+  .brief ol{margin:8px 0 0;padding-left:20px}
+  .brief li{margin-bottom:4px}
+  .chip{display:inline-block;font-weight:700;padding:1px 7px;border-radius:6px;font-size:13px}
+  .chip.g{color:var(--green);background:var(--green-fill);border:1px solid var(--green-line)}
+  .chip.a{color:var(--amber);background:var(--amber-fill);border:1px solid var(--amber-line)}
+
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .sq{position:relative;display:flex;flex-direction:column;text-align:center;border-radius:12px;
+    padding:14px 11px 12px;min-height:210px;background:var(--neutral);
+    border:2px solid var(--neutral-line);transition:background .14s ease, border-color .14s ease, box-shadow .14s ease}
+  .sq.good{background:var(--green-fill);border-color:var(--green)}
+  .sq.bad{background:var(--amber-fill);border-color:var(--amber)}
+  .sq.free{background:var(--navy-soft);border-color:var(--navy)}
+  .sq.inline{box-shadow:0 0 0 3px rgba(31,56,100,.34)}
+  .emoji{font-size:23px;line-height:1;margin-bottom:5px}
+  .cat{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;color:var(--navy)}
+  .sq.good .cat{color:var(--green)} .sq.bad .cat{color:var(--amber)}
+  .txt{font-size:13px;line-height:1.4;flex:1}
+  .freenote{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);opacity:.7;margin-top:6px}
+
+  .toggle{display:flex;gap:6px;justify-content:center;margin-top:10px}
+  .tg{font:inherit;font-size:14px;font-weight:800;line-height:1;cursor:pointer;
+    padding:6px 0;width:46px;border-radius:8px;background:#fff;transition:all .12s ease}
+  .tg.y{border:1.5px solid var(--green-line);color:var(--green)}
+  .tg.n{border:1.5px solid var(--amber-line);color:var(--amber)}
+  .tg:hover{transform:translateY(-1px)}
+  .tg.y[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .tg.n[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#fff}
+  .tg:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+
+  .ev{margin-top:9px}
+  .ev input{width:100%;font:inherit;font-size:11.5px;color:var(--ink);padding:5px 6px;border:none;
+    border-bottom:1.5px dotted #A9B4C7;background:rgba(255,255,255,.75);border-radius:5px 5px 0 0;text-align:center}
+  .ev input::placeholder{color:#9AA3B2}
+  .ev input:focus{outline:none;border-bottom:1.5px solid var(--navy);background:#fff}
+
+  .scores{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .pill{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 16px;
+    font-size:14px;font-weight:600;color:var(--navy)}
+  .pill.g{color:var(--green);border-color:var(--green-line);background:var(--green-fill)}
+  .pill.a{color:var(--amber);border-color:var(--amber-line);background:var(--amber-fill)}
+  .pill b{font-size:17px}
+  .banner{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:15px;font-weight:700;
+    background:var(--navy);color:#fff;display:none}
+  .banner.show{display:block}
+
+  h2.section{font-size:22px;color:var(--navy);margin:44px 0 6px;letter-spacing:-.01em}
+  .section-sub{font-size:14px;color:#555;font-style:italic;margin:0 0 16px}
+  table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--rule);
+    border-radius:12px;overflow:hidden;font-size:13.5px}
+  thead th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-size:13px}
+  td{padding:11px 14px;border-top:1px solid #E6EBF3;vertical-align:top;line-height:1.45}
+  tbody tr:nth-child(even){background:#F7F9FC}
+  td.comp{color:var(--navy);font-weight:700}
+  td.comp .e{margin-right:6px}
+
+  .reflect{margin-top:34px}
+  .reflect label{display:block;font-size:15px;font-weight:700;color:var(--navy);margin:22px 0 8px;line-height:1.4}
+  .reflect textarea{width:100%;font:inherit;font-size:14px;line-height:1.6;padding:12px 14px;
+    border:1px solid var(--rule);border-radius:10px;background:var(--paper);min-height:88px;resize:vertical}
+  .reflect textarea:focus{outline:2px solid var(--navy);outline-offset:1px}
+  .foot{margin-top:36px;font-size:12px;color:var(--muted);text-align:center}
+
+  @media (max-width:1000px){ .grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:760px){ .grid{grid-template-columns:repeat(2,1fr)} .sq{min-height:0} }
+  @media (max-width:520px){ .grid{grid-template-columns:1fr} h1{font-size:26px} }
+  @media print{
+    body{background:#fff;padding:0}
+    .btn,.foot{display:none}
+    .sq{break-inside:avoid;min-height:170px}
+    .grid{gap:6px}
+    h2.section{page-break-before:always}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Microteaching — Day 1 &nbsp;|&nbsp; Session 3</div>
+  <h1>Spot the Practice</h1>
+  <p class="sub">A bingo card for reading a micro-lesson as it happens</p>
+
+  <div class="topbar">
+    <div class="field"><span>Name</span><input id="name" type="text" placeholder="your name"></div>
+    <div class="field"><span>Presenter</span><input id="presenter" type="text" placeholder="who you're watching"></div>
+    <div class="spacer"></div>
+    <button class="btn" id="shuffle">Shuffle squares</button>
+    <button class="btn" id="print">Print / Save as PDF</button>
+    <button class="btn" id="reset">Reset card</button>
+  </div>
+
+  <div class="brief">
+    <h2>How to play</h2>
+    <div>Every square is one thing to watch for. You decide which way it went.</div>
+    <ol>
+      <li>Done well? Hit <span class="chip g">&#10003;</span> and the square turns green. Missing or done badly? Hit <span class="chip a">!</span> and it turns amber. Hit the same button again to clear it.</li>
+      <li>Add one or two words of evidence — what they actually said or did.</li>
+      <li>A square counts as marked either way. Shout &ldquo;BINGO!&rdquo; on any full line — across, down or diagonal.</li>
+      <li>In the debrief, justify each mark. For a &#10003; say why it worked; for a ! say what they should have done instead.</li>
+    </ol>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="scores">
+    <div class="pill">Lines completed: <b id="s-lines">0</b></div>
+    <div class="pill g">&#10003; Done well: <b id="s-good">0</b></div>
+    <div class="pill a">! Missed: <b id="s-bad">0</b></div>
+    <div class="pill">Squares marked: <b id="s-marked">0</b> / <span id="s-max">0</span></div>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <h2 class="section">Debrief key</h2>
+  <p class="section-sub">Every square maps to a component of the microteaching rubric. For each ! you marked, name the fix; for each &#10003;, name the move you want to steal.</p>
+  <table>
+    <thead><tr><th style="width:20%">Rubric component</th><th style="width:32%">What a ! usually looks like</th><th>What earns a &#10003;</th></tr></thead>
+    <tbody id="key"></tbody>
+  </table>
+
+  <div class="reflect">
+    <label for="r1">Your turn: name ONE &#10003; you will make sure appears in your own micro-lesson — and how you will do it.</label>
+    <textarea id="r1"></textarea>
+    <label for="r2">And ONE ! you are most at risk of. What will you do instead?</label>
+    <textarea id="r2"></textarea>
+  </div>
+
+  <div class="foot">Nothing is saved automatically — use <b>Print / Save as PDF</b> to keep your card.</div>
+</div>
+
+<script>
+const COLS = 5, ROWS = 5;
+const SQUARES = [
+ [
+  "ILO",
+  "🎯",
+  "Named what you would be able to DO by the end — specific enough to check"
+ ],
+ [
+  "OPENING",
+  "🎣",
+  "Hooked attention in the first 30 seconds"
+ ],
+ [
+  "PREPARATION",
+  "📋",
+  "Arrived prepared — materials, tech and opening line ready"
+ ],
+ [
+  "CONTEXT",
+  "🔗",
+  "Linked back to earlier learning or forward to what comes next"
+ ],
+ [
+  "EXAMPLE",
+  "🌍",
+  "Gave a concrete real-world or workplace example"
+ ],
+ [
+  "RELEVANCE",
+  "🧩",
+  "Everything said served the lesson — no wandering off"
+ ],
+ [
+  "STRUCTURE",
+  "🧭",
+  "Signposted each move to the next part"
+ ],
+ [
+  "SEQUENCE",
+  "🔁",
+  "Kept the running order — never had to double back"
+ ],
+ [
+  "PACING",
+  "⏱",
+  "Gave the most time to the hardest idea"
+ ],
+ [
+  "WAIT TIME",
+  "🤫",
+  "Asked a question, then waited for an answer"
+ ],
+ [
+  "VERBAL",
+  "💬",
+  "Defined every term or acronym on first use"
+ ],
+ [
+  "CLARITY",
+  "✍",
+  "Short, clear, finished sentences with little filler"
+ ],
+ [
+  "FREE",
+  "⭐",
+  "Spotted something worth naming that isn’t on the card? Write it here."
+ ],
+ [
+  "VISUAL",
+  "🖼",
+  "Slides were readable from your seat"
+ ],
+ [
+  "SLIDES",
+  "📖",
+  "Talked to the room instead of reading the slide"
+ ],
+ [
+  "PRESENCE",
+  "👀",
+  "Eye contact and body language worked with the message"
+ ],
+ [
+  "VOCAL",
+  "🔊",
+  "Varied pitch, pace and volume for emphasis"
+ ],
+ [
+  "PROJECTION",
+  "📢",
+  "Held volume to the end of every sentence"
+ ],
+ [
+  "CONFIDENCE",
+  "💪",
+  "Comfortable — held a pause without rushing to fill it"
+ ],
+ [
+  "RAPPORT",
+  "🤝",
+  "Made it safe to ask — invited questions and waited"
+ ],
+ [
+  "QUESTIONS",
+  "🙋",
+  "Listened fully, then answered or parked the question"
+ ],
+ [
+  "ENTHUSIASM",
+  "⚡",
+  "Showed why the topic mattered to them"
+ ],
+ [
+  "INCLUSION",
+  "♿",
+  "More than one way in — handout, captions, or a spoken description"
+ ],
+ [
+  "TECH",
+  "💻",
+  "Had a backup ready if the tech failed"
+ ],
+ [
+  "CLOSING",
+  "🏁",
+  "Closed with a summary — no new content at the end"
+ ]
+];
+const KEY = [
+ [
+  "🎯",
+  "Intended Learning Outcomes",
+  "No stated outcome; a topic instead of an outcome; an unmeasurable verb (“understand”)",
+  "2–3 specific, measurable, realistic ILOs up front: “by the end you’ll be able to calculate…, explain…, apply…”"
+ ],
+ [
+  "🎣",
+  "Opening / Attention Getter",
+  "Cold start with no hook; an opening apology",
+  "Attention won in the first 30 seconds — a question, a surprising number, a short scenario, a prop."
+ ],
+ [
+  "📋",
+  "Preparation",
+  "Fumbling for files, notes or the next slide",
+  "Materials, tech and timing checked before the room fills; the first sentence ready before they stand up."
+ ],
+ [
+  "🔗",
+  "Connections / Context",
+  "No link to prior or future learning; no real-world example",
+  "“Last time you did X, today builds on it, next week you’ll use it for Y” + a concrete workplace example."
+ ],
+ [
+  "🧩",
+  "Relevance",
+  "Detail that has nothing to do with the outcome",
+  "Every point traceable back to a stated ILO."
+ ],
+ [
+  "🧭",
+  "Structure & Sequence",
+  "Unrelated jumps; backtracking — “I should have said this earlier”",
+  "Clear roadmap up front, visible signposts between sections, each part building on the last."
+ ],
+ [
+  "⏱",
+  "Pacing & Wait Time",
+  "Rushing the hard part; answering their own question two seconds later",
+  "Time matched to difficulty; a real pause after every question; finishes inside the time allowed."
+ ],
+ [
+  "💬",
+  "Use of Verbal Channel",
+  "Undefined jargon; filler on repeat; rambling sentences",
+  "Plain language, terms defined on first use, short finished sentences, minimal filler."
+ ],
+ [
+  "🖼",
+  "Use of Visual Channel",
+  "Wall of text; reading the slide; eye contact with the laptop",
+  "Slides carry a few key words or one image; the presenter talks to the room and shares eye contact."
+ ],
+ [
+  "🔊",
+  "Use of Vocal Channel",
+  "Monotone; volume fading at the end of each sentence",
+  "Varies pitch, pace and volume for emphasis; projects to the back row and holds volume to the end."
+ ],
+ [
+  "♿",
+  "Inclusive Design (UDL)",
+  "One route to the content only — nothing for anyone who cannot use it",
+  "More than one way in: say it, show it, and leave something to take away — captions, a handout, or a spoken description of every visual."
+ ],
+ [
+  "💻",
+  "Technology & Backup",
+  "The whole lesson depends on one tool; nothing to fall back on",
+  "A backup that actually works — printed handout, offline copy, or a version that runs without the tech."
+ ],
+ [
+  "🤝",
+  "Rapport & Safety",
+  "A barrier between presenter and room; nothing signals it is safe to ask",
+  "Warm opening, invites questions early, waits long enough for one, and thanks whoever asks."
+ ],
+ [
+  "🙋",
+  "Handling Questions",
+  "Brushing a question off — “we don’t have time for that”",
+  "Listens fully, then answers it or parks it visibly: “good question, let me come back to that”."
+ ],
+ [
+  "💪",
+  "Confidence",
+  "Self-deprecation; apologising for the lesson",
+  "Comfortable and assertive; owns the room and the material."
+ ],
+ [
+  "⚡",
+  "Enthusiasm",
+  "Flat affect, visibly bored",
+  "Genuine interest — energy in voice and body, and a reason why this topic matters."
+ ],
+ [
+  "🏁",
+  "Closing",
+  "Stops when time runs out; new content in the last 30 seconds",
+  "The final 2 minutes summarise the key points, revisit the ILOs, and signal what’s next."
+ ]
+];
+
+const LINES = (() => {
+  const L = [];
+  for (let r = 0; r < ROWS; r++) L.push(Array.from({length: COLS}, (_, c) => r*COLS + c));
+  for (let c = 0; c < COLS; c++) L.push(Array.from({length: ROWS}, (_, r) => r*COLS + c));
+  L.push(Array.from({length: COLS}, (_, i) => i*COLS + i));
+  L.push(Array.from({length: COLS}, (_, i) => i*COLS + (COLS-1-i)));
+  return L;
+})();
+
+// The free square sits in the middle; everything else is dealt at random on every load,
+// so no two printed or on-screen cards have the same layout.
+const CENTRE = Math.floor((ROWS * COLS) / 2);
+
+function shuffled() {
+  const rest = SQUARES.filter(s => s[0] !== 'FREE');
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+  const deck = [];
+  for (let i = 0, k = 0; i < ROWS * COLS; i++) {
+    deck.push(i === CENTRE ? SQUARES.find(s => s[0] === 'FREE') : rest[k++]);
+  }
+  return deck;
+}
+
+let DECK = shuffled();
+const FREE = CENTRE;
+const state = DECK.map((s, i) => i === FREE ? 'free' : 'none');   // none | good | bad | free
+const cells = [], btns = [];
+const gridEl = document.getElementById('grid');
+
+DECK.forEach(([cat, em, txt], i) => {
+  const el = document.createElement('div');
+  const free = i === FREE;
+  el.className = 'sq' + (free ? ' free' : '');
+  el.innerHTML =
+    '<div class="emoji">' + em + '</div>' +
+    '<div class="cat">' + (free ? 'Free' : cat) + '</div>' +
+    '<div class="txt">' + txt + '</div>' +
+    (free ? '<div class="freenote">Always counts as marked</div>' : '') +
+    (free ? '' :
+      '<div class="toggle">' +
+        '<button type="button" class="tg y" aria-pressed="false" title="Done well">&#10003;</button>' +
+        '<button type="button" class="tg n" aria-pressed="false" title="Missing or done badly">!</button>' +
+      '</div>') +
+    '<div class="ev"><input type="text" placeholder="' + (free ? 'what you spotted…' : 'evidence…') + '"></div>';
+
+  if (!free) {
+    const [yes, no] = el.querySelectorAll('.tg');
+    yes.addEventListener('click', () => set(i, 'good'));
+    no.addEventListener('click', () => set(i, 'bad'));
+    btns[i] = [yes, no];
+  }
+  gridEl.appendChild(el);
+  cells.push(el);
+});
+
+function set(i, want) {
+  state[i] = (state[i] === want) ? 'none' : want;
+  const el = cells[i];
+  el.classList.toggle('good', state[i] === 'good');
+  el.classList.toggle('bad',  state[i] === 'bad');
+  btns[i][0].setAttribute('aria-pressed', String(state[i] === 'good'));
+  btns[i][1].setAttribute('aria-pressed', String(state[i] === 'bad'));
+  update();
+}
+
+const banner = document.getElementById('banner');
+
+function update() {
+  let good = 0, bad = 0, marked = 0;
+  state.forEach(s => {
+    if (s === 'good') { good++; marked++; }
+    if (s === 'bad')  { bad++;  marked++; }
+  });
+  const inLine = new Set();
+  let lines = 0;
+  LINES.forEach(line => {
+    if (line.every(i => state[i] !== 'none')) { lines++; line.forEach(i => inLine.add(i)); }
+  });
+  cells.forEach((el, i) => el.classList.toggle('inline', inLine.has(i)));
+  document.getElementById('s-good').textContent = good;
+  document.getElementById('s-bad').textContent = bad;
+  document.getElementById('s-marked').textContent = marked;
+  document.getElementById('s-lines').textContent = lines;
+  banner.textContent = lines === 1
+    ? 'BINGO! One full line — call it out, then keep marking.'
+    : 'BINGO! ' + lines + ' full lines — keep marking.';
+  banner.classList.toggle('show', lines > 0);
+}
+
+document.getElementById('s-max').textContent = SQUARES.length - 1;
+
+const keyBody = document.getElementById('key');
+KEY.forEach(([e, comp, bad, good]) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td class="comp"><span class="e">' + e + '</span>' + comp + '</td>' +
+                 '<td>' + bad + '</td><td>' + good + '</td>';
+  keyBody.appendChild(tr);
+});
+
+document.getElementById('shuffle').addEventListener('click', () => {
+  if (state.some(v => v === 'good' || v === 'bad') &&
+      !confirm('Deal a new layout? This clears any marks and evidence on the card.')) return;
+  window.location.reload();
+});
+
+document.getElementById('print').addEventListener('click', () => window.print());
+document.getElementById('reset').addEventListener('click', () => {
+  if (!confirm('Clear all marks and evidence on this card?')) return;
+  cells.forEach((el, i) => {
+    if (i !== FREE) {
+      state[i] = 'none';
+      el.classList.remove('good', 'bad');
+      btns[i][0].setAttribute('aria-pressed', 'false');
+      btns[i][1].setAttribute('aria-pressed', 'false');
+    }
+    el.classList.remove('inline');
+    el.querySelector('input').value = '';
+  });
+  document.getElementById('r1').value = '';
+  document.getElementById('r2').value = '';
+  update();
+});
+
+update();
+</script>
+</body>
+</html>
