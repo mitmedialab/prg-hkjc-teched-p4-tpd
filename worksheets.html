@@ -195,7 +195,7 @@ function render(){
         h += `</table>`;
       }
       if (p.radios){
-        h += `<table><tr><th>Move</th>${p.radios.opts.map(o=>`<th>${o}</th>`).join("")}</tr>`;
+        h += `<table><tr><th>Item</th>${p.radios.opts.map(o=>`<th>${o}</th>`).join("")}</tr>`;
         for (const r of p.radios.rows){
           const gid = fid(key);
           h += `<tr><td class="rowlabel">${r}</td>`;
