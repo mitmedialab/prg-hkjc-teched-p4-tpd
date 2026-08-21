@@ -60,7 +60,7 @@
   </div>
   <div id="whoami">
     <span>Your name:</span><input type="text" id="me_name" placeholder="e.g. Ms. Chan">
-    <span>Group:</span><input type="text" id="me_group" placeholder="e.g. Group 3">
+    <span>Team:</span><input type="text" id="me_group" placeholder="e.g. 🟠 Orange team">
   </div>
 </header>
 <nav id="nav"></nav>
@@ -72,160 +72,75 @@ Answers autosave to this browser (localStorage). Use “Download filled copy” 
 "use strict";
 /* ---------- form schemas ---------- */
 const F = {
- s1: { tag:"Day 1 · Session 1 · Go Play!", title:"Worksheet – Name the Move",
-  intro:"For each Tech Ed P4 opening activity, name the strategy and note what it makes the learner do. Then steal the move for your own subject.",
+ s1: { tag:"Session 1 · Go Play!", title:"Team Worksheet – Name the Strategy",
+  intro:"Work as a team. Teams: 🟢 Green = L7 · 🟡 Yellow = L8 · 🟠 Orange = L9–10 · 🩷 Pink = L11 · 🟣 Purple = L12.",
   parts:[
-   { h:"Part 1 – Guess the Prompt (every arcade game was vibe-coded: someone described it to an AI in plain language. Write the ONE prompt your table thinks created each game; after the reveal, note what the real prompt had that yours missed)",
+   { h:"Part 1 – Guess the Prompt (every arcade game was vibe-coded; all games: 60 seconds, max 100 points. Write the ONE prompt your team thinks created each game. Closest team per round: ⭐⭐)",
      table:{ cols:["Game","Our guessed prompt","What the real prompt had that we missed"],
-       rows:["🥟 Catch the Dumplings","🐛 Whack-a-Bug","🐼 Panda Maze Dash"], inputs:2 } },
-   { h:"Part 2 – Match the opener to the move (word bank: play-based hook · prediction · rapid voting / polling · prior-knowledge activation · teacher demo as hook · gallery exploration · pair brainstorm · role-play)",
-     table:{ cols:["Tech Ed P4 opening activity","Strategy name","What does it make every learner do?"],
-       rows:["Lesson 1: 'Is it AI?' vote + recall of AI in daily life","Lesson 2: QuickDraw drawing game","Lessons 3–4: Teachable Machine live demo","Lessons 5–6: Project Gallery free exploration","Lesson 7: Play with LLMs + 'Classify or Generate?' vote","Lesson 8: Brainstorm a superhero in pairs","Lessons 9–10: 'Chat with Chatty' free play","Lesson 11: Step-by-step reasoning role-play","Lesson 12: Whiteboard brainstorm","Today: Table Arcade + Guess the Prompt"], inputs:2 } },
-   { h:"Part 3 – Steal the move", fields:[
-      ["A Tech Ed / computing topic I teach where a play-then-predict opener would work well:"],
-      ["What would students play with, and what would they predict?"],
-      ["What prior knowledge does it activate?"],
-      ["What might go wrong, and which norm or nudge protects it?"]] },
-   { h:"Part 4 – Our norms", fields:[["Norm 1"],["Norm 2"],["Norm 3"],["Norm 4"],["Norm 5"]] }
+       rows:["🥟 Catch the Dumplings","🍤 Whack-a-Dim-Sum","🐼 Panda Maze Dash"], inputs:2 } },
+   { h:"Part 2 – Read your opener (open your lesson in the Drive folder, read the synopsis and opening activity, then teach the room in one sentence; sharpest sentence ⭐)", fields:[
+      ["What is your lesson's opening activity?"],
+      ["Which strategy is it? (name it yourselves for now)"],
+      ["What does it make EVERY student do?"],
+      ["Our one-sentence claim: 'Our lesson's opener makes every student…'"]] }
   ]},
- s2: { tag:"Day 1 · Session 2 · Go Think!", title:"Worksheet – Lesson Teardown",
-  intro:"Log your Teachable Machine sprint, then strip a real Tech Ed P4 lesson down to its moves.",
+ s2: { tag:"Session 2 · Go Think!", title:"Team Worksheet – Strategy Hunt",
+  intro:"Tear YOUR lesson down to its strategies, find its passive moment, and call patterns at the grid. Use the Cheat Sheet – Strategies of Lessons 7–12 (the mapping answer key comes after the session).",
   parts:[
-   { h:"Part 1 – Build-test-iterate sprint log (the workshop's Teachable Machine sprint, a taste of Lessons 3–4 – separate from the lesson you tear down in Part 2)",
-     table:{ cols:["Round","What we changed","What happened","What that teaches us about training data"],
-       rows:["Build (baseline)","Test: the input that fooled it","Iterate 1","Iterate 2"], inputs:3 } },
-   { h:"Part 2 – Tear down your lesson", fields:[["Your group's lesson (1, 2, 3–4, 5–6, 7, 8, 9–10, 11 or 12):"]],
-     table:{ cols:["Activity in the lesson","Strategy / move (use the cheat sheet)","What must EVERY student do?","What evidence of learning does it produce?"],
-       rows:["Activity 1","Activity 2","Activity 3","Activity 4","Activity 5"], inputs:4, freeRow:true } },
-   { h:"Part 3 – Judge the design", fields:[
-      ["Which single move does the heaviest lifting in this lesson, and why?"],
-      ["Where might YOUR students struggle or disengage? What would you change?"],
-      ["Which move here would transfer best to another subject you teach?"]] }
+   { h:"Your lesson", fields:[["Team + lesson (e.g. 🟠 Orange – Lessons 9–10):"]] },
+   { h:"Part 1 – The Strategy Hunt (⭐ per correctly named strategy, max 5; write each strategy on a sticky for the Pattern Wall grid)",
+     table:{ cols:["Phase","Activity in your lesson","Strategy name(s)","What thinking does it make visible?"],
+       rows:["Go Play!","Go Think!","Go Make!","Go Reflect!","Other / post-lesson"], inputs:3 } },
+   { h:"Part 2 – The passive moment (⭐ +1 for the sharpest fix)", fields:[
+      ["Where in the lesson do students just listen or wait the longest?"],
+      ["What could students DO there instead? (pick a strategy from either cheat-sheet table)"],
+      ["What would that fix make visible that is invisible now?"]] },
+   { h:"Part 3 – Patterns we will call at the wall (⭐ +1 each if it survives the room, max 3)", fields:[
+      ["Pattern 1"],["Pattern 2"],["Pattern 3"]] }
   ]},
- s3: { tag:"Day 1 · Session 3 · Go Make!", title:"Scorecard – Worksheet Audit",
-  intro:"Score the worksheet 1–3 on each dimension with evidence, then redesign its weakest item: same space, more thinking.",
+ s3: { tag:"Session 3 · Go Make!", title:"Team Worksheet – Audit & Carousel",
+  intro:"The whole session on one sheet: audit your lesson's real worksheets, build the upgrade, then the carousel rates and corrects it. (On paper this is the A3 sheet; rounds are filled by the visiting teams.)",
   parts:[
-   { h:"Worksheet being audited", fields:[["Worksheet name (lesson + title):"]] },
-   { h:"Part 1 – Score the payload (1 = Needs work · 2 = Developing · 3 = Brilliant)",
-     score:{ rows:[
-      ["Thinking demand","Most items force reasoning, prediction, explanation or decision"],
-      ["Evidence value","Answers expose thinking and misconceptions the teacher can act on"],
-      ["Scaffolding","Structure guides without doing the thinking; support fades"],
-      ["Engagement","Learner makes choices, predictions or arguments they care about"],
-      ["Alignment","Every item practises or evidences a stated outcome"]] } },
-   { h:"Part 2 – Redesign the weakest item", fields:[
-      ["Which item scored lowest, and on which dimension?"],
-      ["Your redesign (write the new item in full):"],
-      ["Which dimension does the redesign raise, and how will you SEE the difference in student answers?"]] }
+   { h:"Part 1 – The audit (one row per worksheet or quiz item)",
+     table:{ cols:["#","Item (short name)","What thinking does it make visible?","Copy test: fillable without understanding?","What would the teacher DO after seeing the answers?"],
+       rows:["1","2","3","4","5"], inputs:4 } },
+   { h:"Part 2 – The weakest check (⭐ for a clearly argued diagnosis)", fields:[
+      ["Which item is your weakest check?"],
+      ["Diagnosis: why is it weak? (vague / copyable / nothing to act on)"]] },
+   { h:"Part 3 – The build, Carousel Round 1 (finished by the bell ⭐)", fields:[
+      ["The upgraded item(s), exactly as students would see them:"],
+      ["What thinking does it NOW make visible (that the old one hid)?"],
+      ["Strategies we stole from the cheat sheets:"]] },
+   { h:"Part 4 – Carousel rounds 2–4 (filled by the VISITING teams: three ratings /5 + one correction; the OWNER rules on each correction when the sheet comes home)",
+     table:{ cols:["Round","Reviewer team","Visible /5","Copy-proof /5","Fits lesson /5","Their correction","Owner's ruling (accept / not accept / accept with edits)"],
+       rows:["2","3","4"], inputs:6 } },
+   { h:"Part 5 – The final say (last team: total the ratings, write the verdict)", fields:[
+      ["Final-say team:"],
+      ["TOTAL rating ( /45 ):"],
+      ["Verdict: strongest feature of this upgrade:"],
+      ["Verdict: the one risk that remains:"]] }
   ]},
- s4: { tag:"Day 1 · Session 4 · Go Reflect!", title:"Design Brief – Day 2 Preparation",
-  intro:"Register your group and topic before you leave. Tomorrow you walk in and start building immediately.",
+ s4: { tag:"Session 4 · Go Reflect!", title:"Team Worksheet – Debate, Risks & Commitment",
+  intro:"The Big Debate notes, risk plans for YOUR lesson, worry answers, and your dated commitments.",
   parts:[
-   { h:"Part 1 – Your design group", fields:[
-      ["Group name"],["Members (3–4)"],["Your lesson topic (outside the 12 lessons)"],["Target level (P4 / P5 / P6)"],["Why this topic matters to your students"]] },
-   { h:"Part 2 – What your group will produce tomorrow: outcomes + outline (Studio I), worksheet + checkpoint + 15-min slice (Studio II). Nothing to type here – it is your Day 2 packing list." },
-   { h:"Part 3 – Day 1 reflection (solo, 5 quiet minutes)", fields:[
-      ["The move that felt most natural in my hands today:"],
-      ["The move that challenged me – and whether the discomfort is worth it:"],
-      ["My worry from this morning – answered or still open?"],
-      ["One thing I want my group to hold me to tomorrow:"]] },
-   { h:"Part 4 – Self-assessment: the moves checklist",
-     radios:{ opts:["Own it","Tried it","Not yet"], rows:[
-      "Play-based hook / rapid vote","Prior-knowledge activation","Think-Pair-Share + wait time","Worked example / mini-lesson","Build-test-iterate","Worksheet as formative assessment","Quick checks (CER, exit ticket, quiz, rubric)","Red–Blue critique / risk-spotting","Reflection routines"] } }
+   { h:"Part 1 – The Big Debate, our team's notes (⭐ per crossing your argument causes · ⭐ best argument per round · ⭐ leader retention)", fields:[
+      ["Strongest argument we heard for AGREE:"],
+      ["Strongest argument we heard for DISAGREE:"],
+      ["Who from our team convinced a crosser, and with what argument?"],
+      ["Did any of us cross? What moved us?"]] },
+   { h:"Part 2 – Risk-spotting for YOUR lesson (menu: the LLM says something wrong or inappropriate · connectivity / Playground failure · a hallucination taken as fact · the debate turns personal · your own: ________)",
+     table:{ cols:["Risk","What could go wrong","Prevention (stop it happening)","Recovery (when it happens anyway)"],
+       rows:["Risk 1","Risk 2"], inputs:3 } },
+   { h:"Part 3 – Worry answers (⭐ per accepted answer)",
+     table:{ cols:["#","The worry we adopted","Our answer (strategy / norm / plan from today)","Accepted?"],
+       rows:["1","2","3"], inputs:3 } },
+   { h:"Part 4 – My commitment (copy it onto your card for the Commitment Wall)", fields:[
+      ["1. I will teach Lesson ___ using ___ (strategy):"],
+      ["2. By ___ (date):"],
+      ["3. I will know it worked when ___:"],
+      ["One colleague I will tell about it:"]] }
   ]},
- s5: { tag:"Day 2 · Session 5 · Design Studio I", title:"Canvas – Lesson Design",
-  intro:"Work backward: outcomes → learner profile → one move per phase → outline. Star the 15-minute slice you will teach.",
-  parts:[
-   { h:"Your lesson", fields:[["Group / Topic"],["Target level (P4 / P5 / P6)"]] },
-   { h:"1 – Learning outcomes (2–3, observable verbs). By the end of this lesson, students will be able to…",
-     table:{ cols:["#","Outcome (verb + what + how well)","Bloom level"], rows:["1","2","3"], inputs:2 } },
-   { h:"2 – Learner profile (fill BEFORE choosing activities)", fields:[
-      ["What do they already know or believe about this topic (including misconceptions)?"],
-      ["What diversity must the design serve? (language, disabilities, attention, confidence, devices)"],
-      ["One student who might struggle – the barrier, and your support:"],
-      ["One student who will race ahead – your stretch task:"]] },
-   { h:"3 – One move per phase (from your Strategy Cheat Sheet)",
-     table:{ cols:["Phase","Move you chose","'We chose it because…' (one sentence)"], rows:["Go Play!","Go Think!","Go Make!","Go Reflect!"], inputs:2 } },
-   { h:"4 – Lesson outline (40 minutes total; mark the 15-min slice with a ★)",
-     table:{ cols:["Phase","Activity","Min","What STUDENTS do","What the TEACHER does"], rows:["Play","Think","Make","Reflect"], inputs:4 } },
-   { h:"5 – Checkpoint sticky (from another group)", fields:[
-      ["Their CER comment ('I claim this design… my evidence is… because…'):"],
-      ["What we changed in response:"]] }
-  ]},
- s6: { tag:"Day 2 · Session 6 · Design Studio II", title:"Template – Worksheet Builder",
-  intro:"Build your student worksheet in the left column; keep the designer's column honest. A blank that makes nobody think and tells you nothing gets cut.",
-  parts:[
-   { h:"Setup", fields:[["Lesson title"],["Outcome(s) this worksheet serves"],["Phase(s) it covers"]] },
-   { h:"Go Play! section", table:{ cols:["Item / blank (as the student will see it)","DESIGNER'S COLUMN – what must the student THINK? what do I LEARN? (R/T/E)"], rows:["Item 1","Item 2","Item 3"], inputs:2, freeRow:true } },
-   { h:"Go Think! section", table:{ cols:["Item / blank (as the student will see it)","DESIGNER'S COLUMN – what must the student THINK? what do I LEARN? (R/T/E)"], rows:["Item 1","Item 2","Item 3"], inputs:2, freeRow:true } },
-   { h:"Go Make! section", table:{ cols:["Item / blank (as the student will see it)","DESIGNER'S COLUMN – what must the student THINK? what do I LEARN? (R/T/E)"], rows:["Item 1","Item 2","Item 3"], inputs:2, freeRow:true } },
-   { h:"Go Reflect! section", table:{ cols:["Item / blank (as the student will see it)","DESIGNER'S COLUMN – what must the student THINK? what do I LEARN? (R/T/E)"], rows:["Item 1","Item 2","Item 3"], inputs:2, freeRow:true } },
-   { h:"Self-audit before you publish", checks:[
-      "Scored it with the Session 3 audit scorecard – and redesigned the weakest item",
-      "Our struggler (learner profile) can start the first item without help",
-      "Our fast finisher has a stretch item or extension",
-      "Every item earns at least one letter: R (records), T (thinks), E (evidence)",
-      "The formative checkpoint moment is marked on the sheet"] }
-  ]},
- s6b:{ tag:"Day 2 · Session 6 · Design Studio II", title:"Prep Sheet – Microteaching Slice",
-  intro:"Plan your 15 minutes to the minute. Share the stage; make your named moves visible.",
-  parts:[
-   { h:"Setup", fields:[["Group / Topic"],["Outcome your slice targets"],["The 15 minutes you starred on the canvas"]] },
-   { h:"1 – Minute-by-minute plan",
-     table:{ cols:["Minutes","What happens","Who teaches","Named move (cheat sheet)","Students are doing…"], rows:["0–3","3–6","6–10","10–13","13–15"], inputs:4 } },
-   { h:"2 – Materials", checks:[
-      "Digital worksheet ready – peers will really fill it during the slice",
-      "Checkpoint written out in full (exact question / stems / criteria) and its moment marked in the plan",
-      "Slides or board plan ready (chalk talk is welcome – content over polish)"] },
-   { h:"3 – Keep / cut / swap: the Tech Ed P4 artifact we adapted",
-     table:{ cols:["Original artifact (lesson + name)","KEEP – because it does the work","CUT – because our students don't need it","SWAP – our content in its place"], rows:["Artifact"], inputs:4, headless:true } },
-   { h:"4 – Rehearsal check", checks:[
-      "Ran the first 3 minutes twice, timed",
-      "The clock math works: 15 minutes with real thinking time for students",
-      "Every group member teaches or facilitates something",
-      "Our named moves are VISIBLE – observers hunting for them will find them"] }
-  ]},
- s7: { tag:"Day 2 · Session 7 · Microteaching", title:"Rubric – Peer Observation",
-  intro:"You just experienced this slice as a student. Now observe like a designer: rate 1–3 and give evidence for every rating. 1 = Needs work · 2 = Developing · 3 = Effective.",
-  parts:[
-   { h:"Round", fields:[["Group observed"]] },
-   { h:"Components", score:{ rows:[
-      ["Learning outcome","The slice targets a clear, stated outcome; you can say what students should be able to DO"],
-      ["Opening / hook","The first minutes activate curiosity or prior knowledge before explanation"],
-      ["Named moves in action","You can identify the strategies used – and they fit the content"],
-      ["Student activity","Students (you) spent more time thinking and doing than listening"],
-      ["Worksheet payload","Filling the worksheet made you think; blanks earn their place (R/T/E)"],
-      ["Formative checkpoint","A visible moment where learning was checked – and would have changed teaching"],
-      ["Inclusion","A struggler could start; a fast finisher had somewhere to go; participation was wide"],
-      ["Structure & pacing","The slice flowed; time for thinking was real, not squeezed"],
-      ["Closing","The slice landed somewhere: consolidation, share-out, or exit check"]] } },
-   { h:"Feedback to the group (say it, then send them this copy)", fields:[
-      ["Two moves I observed working (name them):"],
-      ["One CER suggestion: 'I claim… my evidence is… because…'"],
-      ["As your 'student', the moment I learned most was:"]] }
-  ]},
- s8: { tag:"Day 2 · Session 8 · Revision & Feedback", title:"Worksheet – Revision & Rollout Plan",
-  intro:"Triangulate the evidence, make one concrete edit now, and plan the real classroom rollout.",
-  parts:[
-   { h:"Part 1 – Triangulate the evidence", fields:[
-      ["The filled worksheets: where 'students' shone, stalled, or wrote nonsense"],
-      ["The rubric scores: rows that repeat across observers"],
-      ["The spoken CER suggestions we noted"],
-      ["THE PATTERN (where the three agree) → our revision target"]] },
-   { h:"Part 2 – One concrete edit (made now, not later)", fields:[
-      ["BEFORE – the draft as taught"],["AFTER – the revision"],["Why this edit answers the evidence"]] },
-   { h:"Part 3 – The real rollout", fields:[
-      ["First class and date we will teach this lesson:"],
-      ["Evidence we will collect (students' worksheets, checkpoint responses, exit tickets):"],
-      ["Who observes or co-teaches (colleague, this group, co-design team):"],
-      ["When we will revise after round one:"],
-      ["One Tech Ed P4 lesson we will also edit with what we learned this week – and the edit:"]] },
-   { h:"Part 4 – Gallery harvest & commitment", fields:[
-      ["Ideas we are stealing from other groups (and for which class):"],
-      ["The keep/cut/swap decision we explained to visitors:"],
-      ["My commitment: within the first month of term, I will ______ and I will know it worked when ______"]] }
-  ]},
- exit:{ tag:"Any session", title:"Exit Ticket",
+ exit:{ tag:"End of any session", title:"Exit Ticket",
   intro:"Ninety seconds. Honest beats polished.",
   parts:[
    { h:"Today", fields:[
@@ -341,7 +256,8 @@ function show(key){
   localStorage.setItem(LS+"lastform", key);
   window.scrollTo(0,0);
 }
-show((location.hash && location.hash.slice(1) in F) ? location.hash.slice(1) : (localStorage.getItem(LS+"lastform") || "s1"));
+const _last = localStorage.getItem(LS+"lastform");
+show((location.hash && location.hash.slice(1) in F) ? location.hash.slice(1) : (_last && _last in F ? _last : "s1"));
 
 /* ---------- export ---------- */
 function collect(key){

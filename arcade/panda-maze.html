@@ -1,93 +1,113 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panda Maze Dash</title>
-<style>
-  body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#1F2A63; color:#fff;
-         display:flex; flex-direction:column; align-items:center; min-height:100vh; touch-action:none;}
-  header { display:flex; gap:22px; margin:12px 0 8px; font-size:17px; }
-  header b { color:#FFD10F; }
-  canvas { background:#EAF4E2; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.4); max-width:94vw; }
-  .pad { display:grid; grid-template-columns:repeat(3,64px); gap:6px; margin:10px 0; }
-  .pad button { height:48px; font-size:22px; border:none; border-radius:8px; background:#FFD10F; color:#1F2A63; }
-  .pad .blank { visibility:hidden; }
-  #overlay { position:fixed; inset:0; background:rgba(31,42,99,.93); display:flex; flex-direction:column;
-             align-items:center; justify-content:center; text-align:center; padding:20px; }
-  #overlay h1{ font-size:32px; margin:0 0 8px;} #overlay .big{font-size:64px;}
-  #overlay p{ max-width:430px; font-size:15px; }
-  #overlay button { font-size:18px; font-weight:bold; padding:12px 26px; border:none; border-radius:10px;
-                    background:#FFD10F; color:#1F2A63; cursor:pointer; margin-top:12px;}
-  a.back { color:#FFD10F; font-size:13px; margin:6px; }
-</style>
-</head>
-<body>
-<header>🐼 <span>Bamboo: <b id="bamboo">0/3</b></span> <span>Time: <b id="time">45</b>s</span></header>
-<canvas id="c" width="440" height="440"></canvas>
-<div class="pad">
-  <span class="blank"></span><button data-d="up">▲</button><span class="blank"></span>
-  <button data-d="left">◀</button><button data-d="down">▼</button><button data-d="right">▶</button>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panda Maze Dash</title><style>
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#1F2A63;color:#fff;}
+  #hud{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-weight:bold;flex-wrap:wrap;gap:6px;}
+  #hud .t{color:#FFD10F;}
+  #hud a{color:#FFD10F;text-decoration:none;font-size:13px;font-weight:normal;}
+  canvas{display:block;margin:0 auto;background:#27336f;border-radius:12px;}
+  #pad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:12px auto;}
+  #pad button{background:#3a4a8f;color:#fff;border:none;border-radius:10px;font-size:22px;padding:12px 0;cursor:pointer;}
+  #pad .blank{background:none;}
+  .overlay{position:fixed;inset:0;background:rgba(31,42,99,.92);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px;}
+  .overlay h1{margin:0;font-size:30px;} .overlay h1 span{color:#FFD10F;}
+  .overlay .big{font-size:56px;font-weight:bold;color:#FFD10F;}
+  .overlay p{margin:0;opacity:.85;max-width:440px;font-size:14.5px;}
+  .overlay button{background:#FFD10F;color:#1F2A63;border:none;border-radius:10px;
+    padding:14px 26px;font-size:17px;font-weight:bold;cursor:pointer;}
+  .overlay a{color:#FFD10F;font-size:13px;}
+</style></head><body>
+<div id="hud">
+  <a href="arcade.html">← Arcade</a>
+  <div>🎋 <span class="t" id="bam">0</span>/3</div>
+  <div>Score: <span class="t" id="score">0</span> / 100</div>
+  <div>Time: <span class="t" id="time">60</span>s</div>
 </div>
-<a class="back" href="arcade.html">← back to arcade</a>
-<div id="overlay">
-  <div class="big">🐼</div><h1>Panda Maze Dash</h1>
-  <p>Steer the panda with arrow keys (or the buttons). Collect all 3 bamboo 🎋 and then reach the exit 🚪
-     before the 45-second timer runs out. Walls are walls.</p>
-  <button onclick="start()">Play</button>
+<canvas id="c"></canvas>
+<div id="pad">
+  <span class="blank"></span><button data-d="up">⬆️</button><span class="blank"></span>
+  <button data-d="left">⬅️</button><span class="blank"></span><button data-d="right">➡️</button>
+  <span class="blank"></span><button data-d="down">⬇️</button><span class="blank"></span>
+</div>
+<div class="overlay" id="start">
+  <h1>🐼 Panda <span>Maze Dash</span></h1>
+  <p>Arrow keys (or the buttons) to move. Collect all 3 🎋 then reach the exit 🚪. 60 seconds. 10 points per bamboo, 30 for escaping, +1 per second left (max 100).</p>
+  <button onclick="begin()">Start</button>
+</div>
+<div class="overlay" id="end" style="display:none">
+  <h1 id="endh">Time's <span>up!</span></h1>
+  <div class="big" id="final">0</div>
+  <p id="msg"></p>
+  <button onclick="location.reload()">Play again</button>
+  <a href="arcade.html">← Back to the Arcade</a>
 </div>
 <script>
 "use strict";
-// 11x11 maze: 1=wall 0=path
-const MAZE=[
-[1,1,1,1,1,1,1,1,1,1,1],
-[1,0,0,0,1,0,0,0,0,0,1],
-[1,0,1,0,1,0,1,1,1,0,1],
-[1,0,1,0,0,0,0,0,1,0,1],
-[1,0,1,1,1,1,1,0,1,0,1],
-[1,0,0,0,0,0,1,0,0,0,1],
-[1,1,1,0,1,0,1,1,1,0,1],
-[1,0,0,0,1,0,0,0,1,0,1],
-[1,0,1,1,1,1,1,0,1,0,1],
-[1,0,0,0,0,0,0,0,0,0,1],
-[1,1,1,1,1,1,1,1,1,1,1]];
-const N=11, CELL=40;
-const cv=document.getElementById("c"), g=cv.getContext("2d");
-const bambooEl=document.getElementById("bamboo"), timeEl=document.getElementById("time"),
-      overlay=document.getElementById("overlay");
-const EXIT={x:9,y:9}, BAMBOO_SPOTS=[{x:9,y:1},{x:1,y:7},{x:5,y:5}];
-let p={x:1,y:1}, got=new Set(), timeLeft=45, running=false, tickInt;
-function start(){ p={x:1,y:1}; got=new Set(); timeLeft=45; running=true;
-  bambooEl.textContent="0/3"; timeEl.textContent=45; overlay.style.display="none";
-  clearInterval(tickInt); tickInt=setInterval(()=>{ timeLeft--; timeEl.textContent=timeLeft;
-    if(timeLeft<=0) end(false); },1000); paint(); }
-function end(win){ running=false; clearInterval(tickInt);
-  overlay.innerHTML = win
-   ? `<div class="big">🎋</div><h1>You made it!</h1><p>All bamboo collected with <b style="color:#FFD10F">${timeLeft}s</b> to spare.</p>
-      <button onclick="start()">Play again</button><br><a class="back" href="arcade.html">← back to arcade</a>`
-   : `<div class="big">⏰</div><h1>Out of time!</h1><p>The panda got ${got.size}/3 bamboo. Try a faster route!</p>
-      <button onclick="start()">Play again</button><br><a class="back" href="arcade.html">← back to arcade</a>`;
-  overlay.style.display="flex"; }
-function move(dx,dy){ if(!running) return;
-  const nx=p.x+dx, ny=p.y+dy;
-  if(MAZE[ny] && MAZE[ny][nx]===0){ p.x=nx; p.y=ny;
-    BAMBOO_SPOTS.forEach((b,i)=>{ if(!got.has(i)&&b.x===nx&&b.y===ny){ got.add(i); bambooEl.textContent=got.size+"/3"; } });
-    if(nx===EXIT.x&&ny===EXIT.y){ if(got.size===3) { paint(); end(true); return; } }
-    paint(); } }
-document.addEventListener("keydown",e=>{
-  const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
-  if(m){ e.preventDefault(); move(m[0],m[1]); } });
-document.querySelectorAll(".pad button").forEach(b=>{
-  const m={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[b.dataset.d];
-  b.addEventListener("pointerdown",e=>{e.preventDefault(); move(m[0],m[1]);}); });
-function paint(){ g.clearRect(0,0,cv.width,cv.height);
-  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
-    if(MAZE[y][x]===1){ g.fillStyle="#2C5F2D"; g.fillRect(x*CELL,y*CELL,CELL,CELL);
-      g.fillStyle="#244d25"; g.fillRect(x*CELL+3,y*CELL+3,CELL-6,CELL-6); } }
-  g.font="26px serif";
-  g.fillText("🚪", EXIT.x*CELL+6, EXIT.y*CELL+29);
-  BAMBOO_SPOTS.forEach((b,i)=>{ if(!got.has(i)) g.fillText("🎋", b.x*CELL+6, b.y*CELL+29); });
-  g.font="28px serif"; g.fillText("🐼", p.x*CELL+4, p.y*CELL+30); }
-paint();
-</script>
-</body>
-</html>
+// 13x11 maze: 1 = wall, 0 = path
+const M=[
+"1111111111111",
+"1000010000001",
+"1011010110111",
+"1010000100001",
+"1010111101101",
+"1000100001001",
+"1110101111011",
+"1010100010001",
+"1010111010111",
+"1000001000001",
+"1111111111111"].map(r=>r.split("").map(Number));
+const ROWS=M.length, COLS=M[0].length;
+let px=1,py=1,bam=0,score=0,timeLeft=60,running=false,won=false;
+let bamboos=[{x:11,y:1},{x:5,y:5},{x:1,y:9}];
+const exit={x:11,y:9};
+const cv=document.getElementById("c"),ctx=cv.getContext("2d");
+let CELL; function size(){CELL=Math.floor(Math.min((innerWidth-20)/COLS,(innerHeight-230)/ROWS)); cv.width=CELL*COLS; cv.height=CELL*ROWS; draw();}
+addEventListener("resize",size);
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+    if(M[y][x]){ctx.fillStyle="#3a4a8f";ctx.fillRect(x*CELL,y*CELL,CELL-1,CELL-1);}
+  }
+  ctx.font=(CELL*0.7)+"px serif"; ctx.textBaseline="middle"; ctx.textAlign="center";
+  for(const b of bamboos) ctx.fillText("🎋",b.x*CELL+CELL/2,b.y*CELL+CELL/2);
+  ctx.fillText(bam>=3?"🚪":"🔒",exit.x*CELL+CELL/2,exit.y*CELL+CELL/2);
+  ctx.fillText("🐼",px*CELL+CELL/2,py*CELL+CELL/2);
+}
+function move(d){
+  if(!running) return;
+  const dx=d==="left"?-1:d==="right"?1:0, dy=d==="up"?-1:d==="down"?1:0;
+  const nx=px+dx, ny=py+dy;
+  if(nx<0||ny<0||nx>=COLS||ny>=ROWS||M[ny][nx]) return;   // can't walk through walls
+  px=nx; py=ny;
+  bamboos=bamboos.filter(b=>{
+    if(b.x===px&&b.y===py){bam++; score=Math.min(100,score+10);
+      document.getElementById("bam").textContent=bam;
+      document.getElementById("score").textContent=score; return false;}
+    return true;
+  });
+  if(bam>=3&&px===exit.x&&py===exit.y){won=true; score=Math.min(100,score+30+Math.min(timeLeft,40));
+    document.getElementById("score").textContent=score; finish();}
+  draw();
+}
+addEventListener("keydown",e=>{
+  const map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};
+  if(map[e.key]){move(map[e.key]); e.preventDefault();}
+});
+document.querySelectorAll("#pad button").forEach(b=>b.addEventListener("pointerdown",()=>move(b.dataset.d)));
+let tick=null;
+function begin(){
+  document.getElementById("start").style.display="none";
+  running=true; size();
+  tick=setInterval(()=>{ timeLeft--; document.getElementById("time").textContent=timeLeft;
+    if(timeLeft<=0) finish(); },1000);
+}
+function finish(){
+  running=false; clearInterval(tick);
+  document.getElementById("endh").innerHTML=won?"You <span>escaped!</span>":"Time's <span>up!</span>";
+  document.getElementById("final").textContent=score+" / 100";
+  document.getElementById("msg").textContent=(won?"Escape bonus + time bonus banked. ":"The maze wins this round. ")+"Compare scores with the other teams.";
+  document.getElementById("end").style.display="flex";
+}
+size();
+</script></body></html>

@@ -1,16 +1,15 @@
 # Tech Ed P4 TPD Workshop
 
-A fully self-contained static site for the two-day Teacher Professional Development workshop for Tech Ed P4 teachers (August 2026, Hong Kong), designed around the Kaufman Teaching Certificate Program and the Tech Ed P4 curriculum's 12 lessons.
+A fully self-contained static site for the one-day Teacher Professional Development workshop for Tech Ed P4 teachers (August 2026, Hong Kong), designed around the Kaufman Teaching Certificate Program and Tech Ed P4 Lessons 7–12 (the GenAI arc).
 
-**Day 1** — participants experience and name the active-learning moves (Go Play! · Go Think! · Go Make! · Go Reflect!).
-**Day 2** — Design Studio: outcomes → worksheet → 15-minute microteaching → revision.
+Five colour teams each own one lesson unit (L7, L8, L9–10, L11, L12) and compete on a Leaderboard across four sessions: **Go Play!** (hooks, teams, norms) · **Go Think!** (the Move Hunt + Pattern Wall) · **Go Make!** (the Worksheet Upgrade Hackathon) · **Go Reflect!** (red-blue critique, commitments, winners).
 
 ## What's on the site
 
 | Section | Contents |
 |---|---|
 | Workshop documents | Overview and Run of Show, readable online |
-| Session pages (1–8) | Digital worksheets, slide viewers, handouts, worked examples, reading lists |
+| Session pages (1–4) | Digital worksheets, slide viewers, handouts, worked examples, reading lists |
 | Table Arcade | Four offline vibe-coded games used in Session 1's hook (`arcade/`) |
 | Digital worksheets | One offline form per session (`worksheets.html`) — answers save to the participant's own device via localStorage; nothing is uploaded |
 
@@ -27,8 +26,8 @@ No build step, no dependencies — plain HTML, CSS, and vanilla JavaScript.
 ## Structure
 
 ```
-index.html          Home – workshop docs + Day 1 / Day 2 session cards
-session1–8.html     One page per session
+index.html          Home – workshop docs + morning / afternoon session cards
+session1–4.html     One page per session
 worksheets.html     All digital worksheets (offline, localStorage)
 arcade/             Session 1 Table Arcade games
 slides/             Slide images + per-session viewer pages

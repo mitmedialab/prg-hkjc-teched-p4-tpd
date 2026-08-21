@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whack-a-Dim-Sum</title><style>
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#1F2A63;color:#fff;}
+  #hud{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-weight:bold;}
+  #hud .t{color:#FFD10F;}
+  #hud a{color:#FFD10F;text-decoration:none;font-size:13px;font-weight:normal;}
+  #table{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:420px;margin:10px auto;padding:0 14px;}
+  .hole{position:relative;aspect-ratio:1;background:#27336f;border-radius:16px;display:flex;
+    align-items:flex-end;justify-content:center;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;}
+  .hole .steamer{position:absolute;bottom:4px;font-size:44px;pointer-events:none;}
+  .hole .food{position:absolute;bottom:-56px;font-size:46px;transition:bottom .12s;pointer-events:none;}
+  .hole.up .food{bottom:26px;}
+  .hole.hit{background:#3a4a8f;}
+  #combo{text-align:center;color:#FFD10F;font-size:13px;height:18px;font-weight:bold;}
+  .overlay{position:fixed;inset:0;background:rgba(31,42,99,.92);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px;}
+  .overlay h1{margin:0;font-size:30px;} .overlay h1 span{color:#FFD10F;}
+  .overlay .big{font-size:56px;font-weight:bold;color:#FFD10F;}
+  .overlay p{margin:0;opacity:.85;max-width:420px;font-size:14.5px;}
+  .overlay button{background:#FFD10F;color:#1F2A63;border:none;border-radius:10px;
+    padding:14px 26px;font-size:17px;font-weight:bold;cursor:pointer;}
+  .overlay a{color:#FFD10F;font-size:13px;}
+</style></head><body>
+<div id="hud">
+  <a href="arcade.html">← Arcade</a>
+  <div>Score: <span class="t" id="score">0</span> / 100</div>
+  <div>Time: <span class="t" id="time">60</span>s</div>
+</div>
+<div id="combo"></div>
+<div id="table"></div>
+<div class="overlay" id="start">
+  <h1>🍤 Whack-a-<span>Dim-Sum</span></h1>
+  <p>Dim sum pop out of the bamboo steamers – tap them before they hide! 2 points each, +1 bonus for two in a row. Let one escape (or tap an empty steamer) and you lose 1. 60 seconds, faster near the end. Max 100.</p>
+  <button onclick="begin()">Start</button>
+</div>
+<div class="overlay" id="end" style="display:none">
+  <h1>Time's <span>up!</span></h1>
+  <div class="big" id="final">0</div>
+  <p id="msg"></p>
+  <button onclick="location.reload()">Play again</button>
+  <a href="arcade.html">← Back to the Arcade</a>
+</div>
+<script>
+"use strict";
+const FOODS=["🥟","🍤","🍡","🥠","🍢"];
+const table=document.getElementById("table");
+const holes=[];
+for(let i=0;i<9;i++){
+  const h=document.createElement("div"); h.className="hole";
+  h.innerHTML='<div class="food"></div><div class="steamer">🧺</div>';
+  h.addEventListener("pointerdown",()=>whack(i));
+  table.appendChild(h); holes.push({el:h,up:false,timer:null});
+}
+let score=0,timeLeft=60,streak=0,running=false,elapsed=0,popLoop=null;
+function begin(){
+  document.getElementById("start").style.display="none";
+  running=true; schedule();
+  const t=setInterval(()=>{ timeLeft--; elapsed++;
+    document.getElementById("time").textContent=timeLeft;
+    if(timeLeft<=0){clearInterval(t); finish();} },1000);
+}
+function schedule(){
+  if(!running) return;
+  const delay=Math.max(280, 750 - elapsed*8);   // faster near the end
+  popLoop=setTimeout(()=>{ pop(); schedule(); }, delay);
+}
+function pop(){
+  const free=holes.filter(h=>!h.up);
+  if(!free.length) return;
+  const h=free[Math.floor(Math.random()*free.length)];
+  h.up=true;
+  h.el.querySelector(".food").textContent=FOODS[Math.floor(Math.random()*FOODS.length)];
+  h.el.classList.add("up");
+  const stay=Math.max(500, 1000 - elapsed*7);
+  h.timer=setTimeout(()=>{ h.up=false; h.el.classList.remove("up"); streak=0;
+    score=Math.max(0,score-1);                       // escaped un-whacked: lose 1
+    document.getElementById("score").textContent=score; combo(); }, stay);
+}
+function whack(i){
+  const h=holes[i];
+  if(!running) return;
+  if(!h.up){ streak=0; score=Math.max(0,score-1);    // tapped an empty steamer: lose 1
+    document.getElementById("score").textContent=score; combo(); return; }
+  clearTimeout(h.timer); h.up=false; h.el.classList.remove("up");
+  h.el.classList.add("hit"); setTimeout(()=>h.el.classList.remove("hit"),120);
+  streak++;
+  let pts=2 + (streak>=2?1:0);            // +1 bonus for two in a row
+  score=Math.min(100,score+pts);
+  document.getElementById("score").textContent=score; combo();
+}
+function combo(){ document.getElementById("combo").textContent=streak>=2?("🔥 streak ×"+streak+" (+1 bonus)"):""; }
+function finish(){
+  running=false; clearTimeout(popLoop);
+  holes.forEach(h=>{clearTimeout(h.timer); h.el.classList.remove("up");});
+  document.getElementById("final").textContent=score+" / 100";
+  document.getElementById("msg").textContent=score>=80?"Lightning chopsticks! Compare scores with the other teams.":
+    score>=50?"Tasty reflexes! Compare scores with the other teams.":"The dim sum won this round – compare scores with the other teams.";
+  document.getElementById("end").style.display="flex";
+}
+</script></body></html>
